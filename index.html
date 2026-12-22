@@ -3977,7 +3977,7 @@ const TL_COFFEEFEST_BLOCKS = [
 ];
 const TL_KHUAKHEM_BLOCKS = [
   { id:"kk_run", time:"24–25 ธ.ค.", title:"ประจำคั่วเข้ม", items:[
-    {id:"kk_r1", label:"⚠️ รอระบุ: เวลาและสถานที่"}
+    {id:"kk_r1", label:"เวลา 06:00–15:00 น. · ⚠️ รอระบุสถานที่"}
   ]},
   { id:"kk_pack", time:"26 ธ.ค.", title:"เก็บของคั่วเข้มกลับ", items:[
     {id:"kk_p1", label:"เก็บของขึ้นรถ เช็กจำนวนให้ครบก่อนออก"},
@@ -4219,6 +4219,9 @@ const STAFF_KHUAKHEM_SHIFTS = [
   { id:"st_kk26_1", date:"26 ธ.ค. 69", name:"พี่โจ", role:"เก็บของกลับ" },
   { id:"st_kk26_2", date:"26 ธ.ค. 69", name:"พี่น้ำแข็ง", role:"เก็บของกลับ" }
 ].map(x => ({ ...x, eventId:"ev_khuakhem", time:"", status:"confirmed" }));
+// ทุกคนเข้า-ออกเวลาเดียวกัน ไม่แบ่งกะ (ปรับครั้งเดียว)
+const STAFF_SAMETIME_FIX_KEY = "rangsan-booth-staff-sametime-fix-v1";
+const STAFF_SAMETIME = { ev_coffeefest:"09:00-20:30", ev_khuakhem:"06:00-15:00" };
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -6989,6 +6992,9 @@ async function loadAll(){
   }
   // ช่วงวันงานให้ครบ 24–27 (เดิมใส่วันเดียว แบนเนอร์จะหายหลังวันที่ 24)
   tlProjects.forEach(p => { if(p.id === "tl_coffeefest" && p.date === "24 ธ.ค. 2569"){ p.date = "24 ธ.ค. – 27 ธ.ค. 2569"; tlChanged = true; } });
+  ((tlDataAll["tl_khuakhem"] || {}).customBlocks || []).forEach(b => (b.items || []).forEach(it => {
+    if(it.id === "kk_r1" && it.label === "⚠️ รอระบุ: เวลาและสถานที่"){ it.label = "เวลา 06:00–15:00 น. · ⚠️ รอระบุสถานที่"; tlChanged = true; }
+  }));
   let kkTlSeeded = false;
   try{ const rkt = await window.storage.get(TL_KHUAKHEM_SEED_KEY, true); kkTlSeeded = !!(rkt && rkt.value === "done"); }catch(e){}
   if(!kkTlSeeded){
@@ -7271,6 +7277,13 @@ async function loadAll(){
     });
     await saveStaff();
     try{ await window.storage.set(STAFF_KHUAKHEM_SEED_KEY, "done", true); }catch(e){}
+  }
+  let sameTimeFixed = false;
+  try{ const rst = await window.storage.get(STAFF_SAMETIME_FIX_KEY, true); sameTimeFixed = !!(rst && rst.value === "done"); }catch(e){}
+  if(!sameTimeFixed){
+    staff.forEach(s => { if(STAFF_SAMETIME[s.eventId] && s.date !== "23 ธ.ค. 69") s.time = STAFF_SAMETIME[s.eventId]; });
+    await saveStaff();
+    try{ await window.storage.set(STAFF_SAMETIME_FIX_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
