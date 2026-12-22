@@ -4155,6 +4155,16 @@ const STAFF_COFFEEFEST_SHIFTS = [
 // วันติดตั้งบูธ 23 ธ.ค. — ใส่ครั้งเดียว
 const STAFF_CFSETUP_SEED_KEY = "rangsan-booth-staff-cfsetup-seeded-v1";
 const STAFF_CFSETUP_SHIFTS = ["พี่ฮันนี่","พี่น้ำแข็ง","พี่โจ"].map((name,i) => ({ id:"st_cf23_"+(i+1), eventId:"ev_coffeefest", date:"23 ธ.ค. 69", time:"เริ่ม 08:00", name, role:"ติดตั้งบูธ", status:"confirmed" }));
+// 25 ธ.ค. พี่โจ + พี่น้ำแข็งไม่ว่าง → พี่ฮันนี่ + พี่ตองมาแทน (ปรับครั้งเดียว)
+const STAFF_CF25_FIX_KEY = "rangsan-booth-staff-cf25-fix-v1";
+const STAFF_CF25_OUT = ["พี่โจ","พี่น้ำแข็ง"];
+const STAFF_CF25_PLAN = [
+  { name:"น้องแสตมป์", time:"08:30-14:30", role:"บาริสต้า (สกัดกาแฟ)" },
+  { name:"พี่ฮันนี่", time:"08:30-14:30", role:"แคชเชียร์ / ชวนติดตามเพจ" },
+  { name:"น้องยุ้ย", time:"11:00-17:00", role:"ผสมเครื่องดื่ม / ถ่ายคอนเทนต์" },
+  { name:"พี่ปีเตอร์", time:"14:00-20:30", role:"แคชเชียร์ / สรุปยอดเย็น" },
+  { name:"พี่ตอง", time:"14:00-20:30", role:"สกัดกาแฟ / ผสมเครื่องดื่ม" }
+];
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -7106,6 +7116,19 @@ async function loadAll(){
     staff = addSetup.map(x => ({...x})).concat(staff);
     await saveStaff();
     try{ await window.storage.set(STAFF_CFSETUP_SEED_KEY, "done", true); }catch(e){}
+  }
+  let cf25Fixed = false;
+  try{ const r25 = await window.storage.get(STAFF_CF25_FIX_KEY, true); cf25Fixed = !!(r25 && r25.value === "done"); }catch(e){}
+  if(!cf25Fixed){
+    const on25 = s => s.eventId === "ev_coffeefest" && s.date === "25 ธ.ค. 69";
+    staff = staff.filter(s => !(on25(s) && STAFF_CF25_OUT.includes(s.name)));
+    STAFF_CF25_PLAN.forEach((x,i) => {
+      const ex = staff.find(s => on25(s) && s.name === x.name);
+      if(ex){ ex.time = x.time; ex.role = x.role; }
+      else staff.push({ id:"st_cf25b_"+(i+1), eventId:"ev_coffeefest", date:"25 ธ.ค. 69", status:"pending", ...x });
+    });
+    await saveStaff();
+    try{ await window.storage.set(STAFF_CF25_FIX_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
