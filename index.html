@@ -3932,7 +3932,7 @@ const TL_COFFEEFEST_BLOCKS = [
     items:[
       {id:"cf_pre1", label:"หมักเลมอนน้ำผึ้งเป็นโหล (ฮันนี่เลมอน/ฮันนี่บี/มัทฉะฮันนี่เลมอน) — หมักให้เข้าเนื้อ"},
       {id:"cf_pre2", label:"สั่งของตามใบจัดซื้อ + เช็กยี่ห้อนมสด (fresh milk)"},
-      {id:"cf_pre3", label:"23 ธ.ค. ติดตั้งบูธ B09 (08:00–23:00) + เช็กไฟ 15A ก่อนวันงาน"}
+      {id:"cf_pre3", label:"23 ธ.ค. ติดตั้งบูธ B09 เริ่ม 13:00 + เช็กไฟ 15A ก่อนวันงาน"}
     ]},
   { id:"cf_setup", time:"ทุกเช้า ~08:00", title:"เตรียมบูธก่อนเปิด (ให้พร้อม 10:00)",
     items:[
@@ -4176,7 +4176,7 @@ const STAFF_COFFEEFEST_SHIFTS = [
 ];
 // วันติดตั้งบูธ 23 ธ.ค. — ใส่ครั้งเดียว
 const STAFF_CFSETUP_SEED_KEY = "rangsan-booth-staff-cfsetup-seeded-v1";
-const STAFF_CFSETUP_SHIFTS = ["พี่ฮันนี่","พี่น้ำแข็ง","พี่โจ"].map((name,i) => ({ id:"st_cf23_"+(i+1), eventId:"ev_coffeefest", date:"23 ธ.ค. 69", time:"เริ่ม 08:00", name, role:"ติดตั้งบูธ", status:"confirmed" }));
+const STAFF_CFSETUP_SHIFTS = ["พี่ฮันนี่","พี่น้ำแข็ง","พี่โจ"].map((name,i) => ({ id:"st_cf23_"+(i+1), eventId:"ev_coffeefest", date:"23 ธ.ค. 69", time:"เริ่ม 13:00", name, role:"ติดตั้งบูธ", status:"confirmed" }));
 // 26 ธ.ค. พี่โจ + พี่น้ำแข็งไปเก็บคั่วเข้มกลับ · 25 ธ.ค. กลับเป็นเวรเดิม (ปรับครั้งเดียว)
 const STAFF_CF25_FIX_KEY = "rangsan-booth-staff-cf25-fix-v1";
 const STAFF_CF26_FIX_KEY = "rangsan-booth-staff-cf26-fix-v1";
@@ -4222,6 +4222,7 @@ const STAFF_KHUAKHEM_SHIFTS = [
 // ทุกคนเข้า-ออกเวลาเดียวกัน ไม่แบ่งกะ (ปรับครั้งเดียว)
 const STAFF_SAMETIME_FIX_KEY = "rangsan-booth-staff-sametime-fix-v1";
 const STAFF_SAMETIME = { ev_coffeefest:"09:00-20:30", ev_khuakhem:"06:00-15:00" };
+const STAFF_SETUP13_FIX_KEY = "rangsan-booth-staff-setup13-fix-v1"; // วันเซ็ตบูธ 23 ธ.ค. เริ่ม 13:00
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -6995,6 +6996,9 @@ async function loadAll(){
   ((tlDataAll["tl_khuakhem"] || {}).customBlocks || []).forEach(b => (b.items || []).forEach(it => {
     if(it.id === "kk_r1" && it.label === "⚠️ รอระบุ: เวลาและสถานที่"){ it.label = "เวลา 06:00–15:00 น. · ⚠️ รอระบุสถานที่"; tlChanged = true; }
   }));
+  ((tlDataAll["tl_coffeefest"] || {}).customBlocks || []).forEach(b => (b.items || []).forEach(it => {
+    if(it.id === "cf_pre3" && it.label === "23 ธ.ค. ติดตั้งบูธ B09 (08:00–23:00) + เช็กไฟ 15A ก่อนวันงาน"){ it.label = "23 ธ.ค. ติดตั้งบูธ B09 เริ่ม 13:00 + เช็กไฟ 15A ก่อนวันงาน"; tlChanged = true; }
+  }));
   let kkTlSeeded = false;
   try{ const rkt = await window.storage.get(TL_KHUAKHEM_SEED_KEY, true); kkTlSeeded = !!(rkt && rkt.value === "done"); }catch(e){}
   if(!kkTlSeeded){
@@ -7284,6 +7288,13 @@ async function loadAll(){
     staff.forEach(s => { if(STAFF_SAMETIME[s.eventId] && s.date !== "23 ธ.ค. 69") s.time = STAFF_SAMETIME[s.eventId]; });
     await saveStaff();
     try{ await window.storage.set(STAFF_SAMETIME_FIX_KEY, "done", true); }catch(e){}
+  }
+  let setup13Fixed = false;
+  try{ const r13 = await window.storage.get(STAFF_SETUP13_FIX_KEY, true); setup13Fixed = !!(r13 && r13.value === "done"); }catch(e){}
+  if(!setup13Fixed){
+    staff.forEach(s => { if(s.eventId === "ev_coffeefest" && s.date === "23 ธ.ค. 69") s.time = "เริ่ม 13:00"; });
+    await saveStaff();
+    try{ await window.storage.set(STAFF_SETUP13_FIX_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
