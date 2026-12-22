@@ -3998,6 +3998,7 @@ let staffEvents = [];
 let currentStaffEventId = null;
 const STAFF_EVENTS_SEED = [
   { id:"ev_coffeefest", name:"Coffee Fest · บูธ B09 QSNCC (24–27 ธ.ค.)" },
+  { id:"ev_khuakhem", name:"คั่วเข้ม (24–26 ธ.ค.)" },
   { id:"ev_nov23", name:"Coffee Catering · SCG ฝั่งใต้ (180 แก้ว)" },
   { id:"ev_nov19", name:"งานออกบูธ 19 พ.ย. (70 แก้ว)" },
   { id:"ev_seacon", name:"Seacon Bangkae (22 ก.ค.–2 ส.ค.)" },
@@ -4009,7 +4010,7 @@ const STAFF_EVENTS_SEED = [
 const STAFF_EVENTS_HIDE = ["ev_nov23","ev_nov19","ev_seacon","ev_taladchic","ev_training","ev_scg2026"];
 function visibleStaffEvents(){ return staffEvents.filter(e => !STAFF_EVENTS_HIDE.includes(e.id)); }
 // วันจริงของงาน (สำหรับปุ่มลัดวันที่) — "เรียลทาม" ตามวันงานจริง
-const STAFF_EVENT_DATES = { ev_nov19: ["19 พ.ย. 69"], ev_nov23: ["23 พ.ย. 69"], ev_coffeefest: ["23 ธ.ค. 69","24 ธ.ค. 69","25 ธ.ค. 69","26 ธ.ค. 69","27 ธ.ค. 69"] };
+const STAFF_EVENT_DATES = { ev_khuakhem: ["24 ธ.ค. 69","25 ธ.ค. 69","26 ธ.ค. 69"], ev_nov19: ["19 พ.ย. 69"], ev_nov23: ["23 พ.ย. 69"], ev_coffeefest: ["23 ธ.ค. 69","24 ธ.ค. 69","25 ธ.ค. 69","26 ธ.ค. 69","27 ธ.ค. 69"] };
 function curStaff(){ return staff.filter(s => (s.eventId || "ev_seacon") === currentStaffEventId); }
 let staffRoster = [];
 const STAFF_ROSTER_KEY = "rangsan-booth-staff-roster-v1";
@@ -4187,6 +4188,16 @@ const STAFF_CF2425_SET = [
 ];
 // 27 ธ.ค. พี่ปีเตอร์หยุด → น้องยุ้ยย้ายมากะบ่าย (ครั้งเดียว)
 const STAFF_CF27_FIX_KEY = "rangsan-booth-staff-cf27-fix-v1";
+// งานคั่วเข้ม 24–26 ธ.ค. — ใส่ครั้งเดียว
+const STAFF_KHUAKHEM_SEED_KEY = "rangsan-booth-staff-khuakhem-seeded-v1";
+const STAFF_KHUAKHEM_SHIFTS = [
+  { id:"st_kk24_1", date:"24 ธ.ค. 69", name:"น้องยุ้ย", role:"ประจำคั่วเข้ม" },
+  { id:"st_kk24_2", date:"24 ธ.ค. 69", name:"พี่ตอง", role:"ประจำคั่วเข้ม" },
+  { id:"st_kk25_1", date:"25 ธ.ค. 69", name:"น้องยุ้ย", role:"ประจำคั่วเข้ม" },
+  { id:"st_kk25_2", date:"25 ธ.ค. 69", name:"พี่ตอง", role:"ประจำคั่วเข้ม" },
+  { id:"st_kk26_1", date:"26 ธ.ค. 69", name:"พี่โจ", role:"เก็บของกลับ" },
+  { id:"st_kk26_2", date:"26 ธ.ค. 69", name:"พี่น้ำแข็ง", role:"เก็บของกลับ" }
+].map(x => ({ ...x, eventId:"ev_khuakhem", time:"", status:"confirmed" }));
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -7186,6 +7197,15 @@ async function loadAll(){
     if(yui){ yui.time = "14:00-20:30"; yui.role = "แคชเชียร์ / ผสมเครื่องดื่ม"; }
     await saveStaff();
     try{ await window.storage.set(STAFF_CF27_FIX_KEY, "done", true); }catch(e){}
+  }
+  let kkSeeded = false;
+  try{ const rkk = await window.storage.get(STAFF_KHUAKHEM_SEED_KEY, true); kkSeeded = !!(rkk && rkk.value === "done"); }catch(e){}
+  if(!kkSeeded){
+    STAFF_KHUAKHEM_SHIFTS.forEach(x => {
+      if(!staff.some(s => s.eventId === x.eventId && s.date === x.date && s.name === x.name)) staff.push({...x});
+    });
+    await saveStaff();
+    try{ await window.storage.set(STAFF_KHUAKHEM_SEED_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
