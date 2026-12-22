@@ -4223,6 +4223,7 @@ const STAFF_KHUAKHEM_SHIFTS = [
 const STAFF_SAMETIME_FIX_KEY = "rangsan-booth-staff-sametime-fix-v1";
 const STAFF_SAMETIME = { ev_coffeefest:"09:00-20:30", ev_khuakhem:"06:00-15:00" };
 const STAFF_SETUP13_FIX_KEY = "rangsan-booth-staff-setup13-fix-v1"; // วันเซ็ตบูธ 23 ธ.ค. เริ่ม 13:00
+const STAFF_PETER25_FIX_KEY = "rangsan-booth-staff-peter25-fix-v1"; // 25 ธ.ค. พี่ปีเตอร์อยู่ถึง 18:00
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -7295,6 +7296,13 @@ async function loadAll(){
     staff.forEach(s => { if(s.eventId === "ev_coffeefest" && s.date === "23 ธ.ค. 69") s.time = "เริ่ม 13:00"; });
     await saveStaff();
     try{ await window.storage.set(STAFF_SETUP13_FIX_KEY, "done", true); }catch(e){}
+  }
+  let peter25Fixed = false;
+  try{ const rp25 = await window.storage.get(STAFF_PETER25_FIX_KEY, true); peter25Fixed = !!(rp25 && rp25.value === "done"); }catch(e){}
+  if(!peter25Fixed){
+    staff.forEach(s => { if(s.eventId === "ev_coffeefest" && s.date === "25 ธ.ค. 69" && s.name === "พี่ปีเตอร์") s.time = "09:00-18:00"; });
+    await saveStaff();
+    try{ await window.storage.set(STAFF_PETER25_FIX_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
