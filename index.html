@@ -4177,6 +4177,14 @@ const STAFF_CF_REPLAN = {
 // เพิ่มพี่แตง กะบ่าย 24–26 ธ.ค. — ใส่ครั้งเดียว
 const STAFF_CFTANG_SEED_KEY = "rangsan-booth-staff-cftang-seeded-v1";
 const STAFF_CFTANG_SHIFTS = [24,25,26].map(d => ({ id:"st_cftang_"+d, eventId:"ev_coffeefest", date:d+" ธ.ค. 69", time:"14:00-20:30", name:"พี่แตง", role:"รับออเดอร์ / ช่วยหน้าบูธ", status:"pending" }));
+// 24–25 ธ.ค. น้องยุ้ย + พี่ตองไม่ได้ไป → ปรับกะ (ครั้งเดียว)
+const STAFF_CF2425_FIX_KEY = "rangsan-booth-staff-cf2425-fix-v1";
+const STAFF_CF2425_OUT = ["น้องยุ้ย","พี่ตอง"];
+const STAFF_CF2425_SET = [
+  { date:"24 ธ.ค. 69", name:"พี่แตง", time:"14:00-20:30", role:"แคชเชียร์ / ผสมเครื่องดื่ม" },
+  { date:"25 ธ.ค. 69", name:"พี่ปีเตอร์", time:"08:30-14:30", role:"แคชเชียร์ / เก็บรายชื่อลูกค้า" },
+  { date:"25 ธ.ค. 69", name:"พี่แตง", time:"14:00-20:30", role:"แคชเชียร์ / ผสมเครื่องดื่ม" }
+];
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -7154,6 +7162,18 @@ async function loadAll(){
     });
     await saveStaff();
     try{ await window.storage.set(STAFF_CFTANG_SEED_KEY, "done", true); }catch(e){}
+  }
+  let cf2425Fixed = false;
+  try{ const r2425 = await window.storage.get(STAFF_CF2425_FIX_KEY, true); cf2425Fixed = !!(r2425 && r2425.value === "done"); }catch(e){}
+  if(!cf2425Fixed){
+    staff = staff.filter(s => !(s.eventId === "ev_coffeefest" && (s.date === "24 ธ.ค. 69" || s.date === "25 ธ.ค. 69") && STAFF_CF2425_OUT.includes(s.name)));
+    STAFF_CF2425_SET.forEach((x,i) => {
+      const ex = staff.find(s => s.eventId === "ev_coffeefest" && s.date === x.date && s.name === x.name);
+      if(ex){ ex.time = x.time; ex.role = x.role; }
+      else staff.push({ id:"st_cf2425_"+(i+1), eventId:"ev_coffeefest", status:"pending", ...x });
+    });
+    await saveStaff();
+    try{ await window.storage.set(STAFF_CF2425_FIX_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
