@@ -4185,6 +4185,8 @@ const STAFF_CF2425_SET = [
   { date:"25 ธ.ค. 69", name:"พี่ปีเตอร์", time:"08:30-14:30", role:"แคชเชียร์ / เก็บรายชื่อลูกค้า" },
   { date:"25 ธ.ค. 69", name:"พี่แตง", time:"14:00-20:30", role:"แคชเชียร์ / ผสมเครื่องดื่ม" }
 ];
+// 27 ธ.ค. พี่ปีเตอร์หยุด → น้องยุ้ยย้ายมากะบ่าย (ครั้งเดียว)
+const STAFF_CF27_FIX_KEY = "rangsan-booth-staff-cf27-fix-v1";
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -7174,6 +7176,16 @@ async function loadAll(){
     });
     await saveStaff();
     try{ await window.storage.set(STAFF_CF2425_FIX_KEY, "done", true); }catch(e){}
+  }
+  let cf27Fixed = false;
+  try{ const r27 = await window.storage.get(STAFF_CF27_FIX_KEY, true); cf27Fixed = !!(r27 && r27.value === "done"); }catch(e){}
+  if(!cf27Fixed){
+    const on27 = s => s.eventId === "ev_coffeefest" && s.date === "27 ธ.ค. 69";
+    staff = staff.filter(s => !(on27(s) && s.name === "พี่ปีเตอร์"));
+    const yui = staff.find(s => on27(s) && s.name === "น้องยุ้ย");
+    if(yui){ yui.time = "14:00-20:30"; yui.role = "แคชเชียร์ / ผสมเครื่องดื่ม"; }
+    await saveStaff();
+    try{ await window.storage.set(STAFF_CF27_FIX_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
