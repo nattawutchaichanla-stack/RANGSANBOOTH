@@ -4015,7 +4015,7 @@ let staffRoster = [];
 const STAFF_ROSTER_KEY = "rangsan-booth-staff-roster-v1";
 const STAFF_ROSTER_SEED = ["พี่โจ","น้องแสตมป์","พี่น้ำแข็ง","พี่ฮันนี่","พี่ปีเตอร์","พี่ตอง","น้องยุ้ย","พี่ตั้ม","น้องหมวย","พี่เซนต์","พี่เฟิร์ส","น้องปลายฝน"];
 // ทีม Coffee Fest — ชื่อที่ต้องมีในรายชื่อเสมอ (เติมแม้บันทึกเดิมมีอยู่แล้ว)
-const COFFEEFEST_ROSTER = ["พี่โจ","น้องแสตมป์","พี่น้ำแข็ง","พี่ฮันนี่","พี่ปีเตอร์","พี่ตอง","น้องยุ้ย"];
+const COFFEEFEST_ROSTER = ["พี่โจ","น้องแสตมป์","พี่น้ำแข็ง","พี่ฮันนี่","พี่ปีเตอร์","พี่ตอง","น้องยุ้ย","พี่แตง"];
 const ROLE_MAP = {
   "พี่น้ำแข็ง": "ถ่ายคอนเทนต์ / แคชเชียร์",
   "พี่เซนต์": "บาริสต้า (ผสมเครื่องดื่ม)",
@@ -4174,6 +4174,9 @@ const STAFF_CF_REPLAN = {
     { name:"พี่ตอง", time:"14:00-20:30", role:"สกัดกาแฟ / ผสมเครื่องดื่ม" }
   ]
 };
+// เพิ่มพี่แตง กะบ่าย 24–26 ธ.ค. — ใส่ครั้งเดียว
+const STAFF_CFTANG_SEED_KEY = "rangsan-booth-staff-cftang-seeded-v1";
+const STAFF_CFTANG_SHIFTS = [24,25,26].map(d => ({ id:"st_cftang_"+d, eventId:"ev_coffeefest", date:d+" ธ.ค. 69", time:"14:00-20:30", name:"พี่แตง", role:"รับออเดอร์ / ช่วยหน้าบูธ", status:"pending" }));
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -7142,6 +7145,15 @@ async function loadAll(){
     });
     await saveStaff();
     try{ await window.storage.set(STAFF_CF25_FIX_KEY, "done", true); await window.storage.set(STAFF_CF26_FIX_KEY, "done", true); }catch(e){}
+  }
+  let cfTangSeeded = false;
+  try{ const rtg = await window.storage.get(STAFF_CFTANG_SEED_KEY, true); cfTangSeeded = !!(rtg && rtg.value === "done"); }catch(e){}
+  if(!cfTangSeeded){
+    STAFF_CFTANG_SHIFTS.forEach(x => {
+      if(!staff.some(s => s.eventId === x.eventId && s.date === x.date && s.name === x.name)) staff.push({...x});
+    });
+    await saveStaff();
+    try{ await window.storage.set(STAFF_CFTANG_SEED_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
