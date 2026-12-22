@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ผังจัดบูธกาแฟ RANGSAN — 2×2 ม.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#2b1d16;
+    --coffee:#4a342a;
+    --crema:#c69a6d;
+    --gold:#b8873f;
+    --cream:#f4efe6;
+    --paper:#faf6ef;
+    --line:#d8cbb8;
+    --ink:#2b1d16;
+    --muted:#8a7a68;
+    --wall:#b9a98f;
+    --staff:#eadfce;
+    --hot:#c0603a;
+    --cool:#5e7d8a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Kanit',sans-serif;
+    background:#efe7da;
+    color:var(--ink);
+    line-height:1.5;
+    padding:28px 16px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:860px;margin:0 auto;background:var(--paper);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 18px 50px -24px rgba(43,29,22,.5);
+  }
+  header{
+    padding:26px 30px 22px;border-bottom:2px solid var(--espresso);
+    display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(180deg,#fff,var(--paper));
+  }
+  .brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--gold)}
+  h1{font-size:25px;font-weight:600;letter-spacing:-.01em;margin-top:3px}
+  .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  .spec{
+    text-align:right;font-size:13px;color:var(--coffee);
+    background:var(--staff);border-radius:9px;padding:9px 13px;line-height:1.7;
+  }
+  .spec b{font-weight:600}
+  .planwrap{padding:22px 24px 6px;display:flex;justify-content:center}
+  svg{width:100%;height:auto;max-width:620px}
+  .legend{
+    padding:6px 30px 26px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;
+  }
+  @media(max-width:620px){.legend{grid-template-columns:1fr}}
+  .leg-h{
+    grid-column:1/-1;font-family:'Space Grotesk';font-weight:600;letter-spacing:.1em;
+    font-size:11px;color:var(--gold);text-transform:uppercase;margin-top:10px;
+    border-bottom:1px solid var(--line);padding-bottom:5px;
+  }
+  .row{display:flex;gap:11px;align-items:flex-start;font-size:14px}
+  .tag{
+    flex:none;width:23px;height:23px;border-radius:6px;display:grid;place-items:center;
+    font-family:'Space Grotesk';font-weight:700;font-size:12px;color:#fff;margin-top:1px;
+  }
+  .row b{font-weight:500}
+  .row span{color:var(--muted);font-size:12.5px;display:block}
+  .notes{
+    margin:4px 24px 26px;background:#fff;border:1px solid var(--line);border-radius:11px;
+    padding:18px 22px;
+  }
+  .notes h3{font-size:15px;font-weight:600;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .notes h3::before{content:"";width:16px;height:16px;border-radius:5px;background:var(--hot)}
+  .notes ul{list-style:none;display:grid;gap:9px}
+  .notes li{font-size:13.5px;color:var(--coffee);padding-left:20px;position:relative}
+  .notes li::before{content:"▸";position:absolute;left:2px;color:var(--gold)}
+  .notes li b{color:var(--ink);font-weight:600}
+  footer{
+    padding:16px 30px 22px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    font-size:12px;color:var(--muted);
+  }
+  .noprint{
+    display:inline-flex;gap:8px;align-items:center;cursor:pointer;
+    background:var(--espresso);color:#fff;border:none;border-radius:9px;
+    padding:9px 16px;font-family:'Kanit';font-size:13px;font-weight:500;
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .sheet{border:none;box-shadow:none;max-width:100%}
+    .noprint{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div>
+      <div class="brand">RANGSAN COFFEE · BOOTH LAYOUT</div>
+      <h1>ผังจัดบูธกาแฟ</h1>
+      <div class="sub">แปลนมองจากด้านบน (Plan View) · มาตราส่วน ~1:25</div>
+    </div>
+    <div class="spec">
+      บูธมาตรฐาน <b>2.0 × 2.0 ม.</b> สูง 3.0 ม.<br>
+      โต๊ะบาร์ <b>1.5 × 0.6 × 0.75 ม.</b> × 1<br>
+      พนักงานหน้าบูธ <b>2 คน</b>
+    </div>
+  </header>
+
+  <div class="planwrap">
+    <svg viewBox="0 0 620 700" xmlns="http://www.w3.org/2000/svg" font-family="Kanit, sans-serif">
+      <defs>
+        <pattern id="floor" width="20" height="20" patternUnits="userSpaceOnUse">
+          <rect width="20" height="20" fill="#f6f1e8"/>
+          <path d="M20 0H0V20" fill="none" stroke="#ece2d1" stroke-width="1"/>
+        </pattern>
+        <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0 0L9 4.5L0 9Z" fill="#c0603a"/>
+        </marker>
+      </defs>
+
+      <!-- plan coords: booth interior 60..560 x, 70..570 y  => 500px = 2.0m (250px/m) -->
+      <!-- back wall is top (y=70), front/aisle is bottom (y=570) -->
+
+      <!-- booth walls -->
+      <rect x="54" y="64" width="512" height="512" rx="4" fill="none" stroke="var(--wall)" stroke-width="12"/>
+      <rect x="60" y="70" width="500" height="500" fill="url(#floor)"/>
+
+      <!-- back counter / shelf (stock + ice + water) depth 0.45m=112px -->
+      <rect x="60" y="70" width="500" height="112" fill="#efe4d2" stroke="#d8c3a2" stroke-width="1.5"/>
+      <text x="310" y="60" text-anchor="middle" font-size="12.5" fill="var(--muted)">ผนังหลัง · ชั้นวางของ/สต๊อก (ลึก 0.45 ม.)</text>
+
+      <!-- back items -->
+      <!-- 5: cups/lids -->
+      <rect x="74" y="92" width="92" height="70" rx="6" fill="#fff" stroke="#c9b38c" stroke-width="1.5"/>
+      <circle cx="90" cy="108" r="9" fill="#4a342a"/><text x="90" y="112" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">5</text>
+      <text x="120" y="133" text-anchor="middle" font-size="11.5" fill="#4a342a">แก้ว/ฝา</text>
+      <!-- 6: stock boxes -->
+      <rect x="178" y="92" width="120" height="70" rx="6" fill="#fff" stroke="#c9b38c" stroke-width="1.5"/>
+      <circle cx="194" cy="108" r="9" fill="#4a342a"/><text x="194" y="112" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">6</text>
+      <text x="238" y="133" text-anchor="middle" font-size="11.5" fill="#4a342a">กล่องสต๊อก/วัตถุดิบ</text>
+      <!-- 7: water -->
+      <rect x="310" y="92" width="74" height="70" rx="6" fill="#fff" stroke="#c9b38c" stroke-width="1.5"/>
+      <circle cx="326" cy="108" r="9" fill="#5e7d8a"/><text x="326" y="112" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">7</text>
+      <text x="347" y="133" text-anchor="middle" font-size="11" fill="#4a342a">น้ำดื่ม</text>
+      <!-- 8: ice cooler -->
+      <rect x="396" y="88" width="78" height="80" rx="8" fill="#e3eef2" stroke="#5e7d8a" stroke-width="2"/>
+      <circle cx="414" cy="106" r="9" fill="#5e7d8a"/><text x="414" y="110" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">8</text>
+      <text x="435" y="134" text-anchor="middle" font-size="11" fill="#2b4a55">ถังน้ำแข็ง</text>
+      <!-- 9: trash -->
+      <rect x="486" y="92" width="60" height="70" rx="8" fill="#f0e7da" stroke="#b9a98f" stroke-width="1.5"/>
+      <circle cx="502" cy="108" r="9" fill="#8a7a68"/><text x="502" y="112" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">9</text>
+      <text x="516" y="133" text-anchor="middle" font-size="10.5" fill="#4a342a">ถังขยะ</text>
+
+      <!-- staff working zone -->
+      <rect x="60" y="182" width="500" height="196" fill="#f7efe0" opacity=".55"/>
+      <text x="310" y="286" text-anchor="middle" font-size="14" fill="#b89a6a" opacity=".8" letter-spacing="1">โซนทำงานพนักงาน</text>
+      <!-- staff A barista -->
+      <circle cx="175" cy="330" r="24" fill="var(--staff)" stroke="#c9a96f" stroke-width="2"/>
+      <text x="175" y="326" text-anchor="middle" font-size="12" fill="#4a342a" font-weight="600">A</text>
+      <text x="175" y="340" text-anchor="middle" font-size="9.5" fill="#8a7a68">บาริสต้า</text>
+      <!-- staff B cashier -->
+      <circle cx="430" cy="330" r="24" fill="var(--staff)" stroke="#c9a96f" stroke-width="2"/>
+      <text x="430" y="326" text-anchor="middle" font-size="12" fill="#4a342a" font-weight="600">B</text>
+      <text x="430" y="340" text-anchor="middle" font-size="9.5" fill="#8a7a68">คิด/ยื่น</text>
+
+      <!-- front bar counter: 1.5m=375px wide, 0.6m=150px deep, centred x 123..498, y 420..570 -->
+      <rect x="123" y="420" width="375" height="150" rx="5" fill="#fff" stroke="var(--espresso)" stroke-width="2.5"/>
+      <rect x="123" y="420" width="375" height="150" rx="5" fill="none" stroke="#c69a6d" stroke-width="1" stroke-dasharray="4 4" transform="translate(0,0)"/>
+      <text x="310" y="556" text-anchor="middle" font-size="11.5" fill="var(--muted)">โต๊ะบาร์คลุมผ้าขาว 1.5 × 0.6 ม. (หันออกหาลูกค้า)</text>
+
+      <!-- 1: espresso machine -->
+      <rect x="138" y="436" width="118" height="78" rx="7" fill="#f6e7df" stroke="var(--hot)" stroke-width="2"/>
+      <circle cx="156" cy="454" r="10" fill="var(--hot)"/><text x="156" y="458" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">1</text>
+      <text x="200" y="486" text-anchor="middle" font-size="11.5" fill="#7a3a24">เครื่องชง</text>
+      <!-- 2: grinder -->
+      <rect x="266" y="436" width="64" height="78" rx="7" fill="#f6e7df" stroke="var(--hot)" stroke-width="2"/>
+      <circle cx="284" cy="454" r="10" fill="var(--hot)"/><text x="284" y="458" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">2</text>
+      <text x="298" y="486" text-anchor="middle" font-size="10.5" fill="#7a3a24">บด</text>
+      <!-- 3: prep / shake -->
+      <rect x="340" y="436" width="66" height="78" rx="7" fill="#eef1e8" stroke="#8a9a6b" stroke-width="1.8"/>
+      <circle cx="358" cy="454" r="10" fill="#8a9a6b"/><text x="358" y="458" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">3</text>
+      <text x="373" y="486" text-anchor="middle" font-size="10" fill="#4a5a33">ผสม/เชค</text>
+      <!-- 4: hand-off -->
+      <rect x="416" y="436" width="66" height="78" rx="7" fill="#fff7ea" stroke="var(--gold)" stroke-width="2"/>
+      <circle cx="434" cy="454" r="10" fill="var(--gold)"/><text x="434" y="458" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">4</text>
+      <text x="449" y="482" text-anchor="middle" font-size="10" fill="#8a6a1f">จุดยื่น</text>
+      <text x="449" y="496" text-anchor="middle" font-size="10" fill="#8a6a1f">กาแฟ</text>
+
+      <!-- customer flow arrow (outside, below counter) -->
+      <text x="310" y="602" text-anchor="middle" font-size="12.5" fill="var(--hot)" font-weight="500">⟵ ทางเดินลูกค้า / ด้านหน้าบูธ ⟶</text>
+      <path d="M150 625 H470" stroke="#c0603a" stroke-width="2.5" fill="none" marker-end="url(#arw)" stroke-dasharray="2 5"/>
+      <text x="150" y="650" text-anchor="middle" font-size="11" fill="#7a3a24">① สั่ง/จ่าย</text>
+      <text x="470" y="650" text-anchor="middle" font-size="11" fill="#7a3a24">② รับกาแฟ</text>
+
+      <!-- dimension lines -->
+      <text x="310" y="40" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="600">2.00 ม.</text>
+      <line x1="60" y1="48" x2="560" y2="48" stroke="#8a7a68" stroke-width="1"/>
+      <line x1="60" y1="44" x2="60" y2="52" stroke="#8a7a68" stroke-width="1"/>
+      <line x1="560" y1="44" x2="560" y2="52" stroke="#8a7a68" stroke-width="1"/>
+      <text x="30" y="324" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="600" transform="rotate(-90 30 324)">2.00 ม.</text>
+      <line x1="40" y1="70" x2="40" y2="570" stroke="#8a7a68" stroke-width="1"/>
+      <line x1="36" y1="70" x2="44" y2="70" stroke="#8a7a68" stroke-width="1"/>
+      <line x1="36" y1="570" x2="44" y2="570" stroke="#8a7a68" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="legend">
+    <div class="leg-h">บนโต๊ะบาร์หน้าบูธ (ไล่ซ้าย → ขวา = ทิศทางงาน)</div>
+    <div class="row"><div class="tag" style="background:var(--hot)">1</div><div><b>เครื่องชงเอสเพรสโซ่</b><span>ชิดซ้ายสุด ใกล้ปลั๊ก · เว้นหลังเครื่องให้ระบายความร้อน</span></div></div>
+    <div class="row"><div class="tag" style="background:var(--hot)">2</div><div><b>เครื่องบด</b><span>ถัดจากเครื่องชง หยิบด้ามชงได้ในก้าวเดียว</span></div></div>
+    <div class="row"><div class="tag" style="background:#8a9a6b">3</div><div><b>จุดผสม/เชค</b><span>ชาไทย ชาเขียว โกโก้ มัทฉะ · วางเหยือก ช้อนตวง</span></div></div>
+    <div class="row"><div class="tag" style="background:var(--gold)">4</div><div><b>จุดยื่นกาแฟ</b><span>ขวาสุด ติดป้าย "รับที่นี่" · แยกจากจุดสั่ง</span></div></div>
+
+    <div class="leg-h">ผนังหลัง / ชั้นวาง (พนักงานหยิบได้โดยไม่ออกจากบูธ)</div>
+    <div class="row"><div class="tag" style="background:#4a342a">5</div><div><b>แก้ว + ฝา + หลอด</b><span>เรียงตามขนาด เติมง่าย</span></div></div>
+    <div class="row"><div class="tag" style="background:#4a342a">6</div><div><b>กล่องสต๊อก/วัตถุดิบ</b><span>เมล็ด ผง ไซรัป นม · เอาแค่พอขาย ไม่ต้องขนมาหมด</span></div></div>
+    <div class="row"><div class="tag" style="background:#5e7d8a">7</div><div><b>น้ำดื่ม/น้ำใช้</b><span>แกลลอน + เหยือกเติม</span></div></div>
+    <div class="row"><div class="tag" style="background:#5e7d8a">8</div><div><b>ถังน้ำแข็ง</b><span>มุมขวาหลัง ใกล้จุดผสม · งานนี้มีน้ำแข็งเตรียมให้</span></div></div>
+    <div class="row"><div class="tag" style="background:#8a7a68">9</div><div><b>ถังขยะ</b><span>มุมใน พ้นสายตาลูกค้า</span></div></div>
+
+    <div class="leg-h">พนักงาน 2 คน</div>
+    <div class="row"><div class="tag" style="background:#c9a96f">A</div><div><b>บาริสต้า</b><span>ยืนฝั่งซ้าย คุมเครื่องชง+บด</span></div></div>
+    <div class="row"><div class="tag" style="background:#c9a96f">B</div><div><b>คิดเงิน/ยื่นของ</b><span>ยืนฝั่งขวา รับออเดอร์ + ส่งกาแฟ</span></div></div>
+  </div>
+
+  <div class="notes">
+    <h3>เคล็ดลับจัดบูธแคบ 2×2 ม.</h3>
+    <ul>
+      <li><b>ทางเดินคนเดียว (one-way):</b> ลูกค้าสั่ง+จ่ายฝั่งซ้าย → รับกาแฟฝั่งขวา ไม่ชนกัน คิวไหลเร็ว</li>
+      <li><b>ของหนัก/ร้อนไว้ซ้าย:</b> เครื่องชงชิดปลั๊ก เดินสายไฟให้พ้นทางเดิน ติดเทปกันสะดุด</li>
+      <li><b>เว้นช่องทำงานหลังโต๊ะ ~0.8 ม.</b> ให้ 2 คนสวนกันได้ ไม่วางของเกะกะพื้น</li>
+      <li><b>ผนังหลังคือคลัง:</b> สต๊อก/น้ำแข็ง/แก้ว อยู่หลังมือ หยิบโดยไม่ต้องเดินออกบูธ</li>
+      <li><b>ป้ายเมนู 6 เมนู</b> ตั้งบนโต๊ะฝั่งซ้าย หรือแขวนที่ fascia ให้ลูกค้าเห็นก่อนถึงคิว</li>
+      <li><b>เอาแค่พอขาย</b> — เช็คสต๊อกจากแอปก่อนขน ไม่ต้องยกมาทั้งหมด พื้นที่เก็บจำกัด</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>RANGSAN COFFEE · ผังจัดบูธกาแฟ · บูธ 2×2 ม.</span>
+    <button class="noprint" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+  </footer>
+</div>
+</body>
+</html>

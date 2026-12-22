@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เตรียมวัตถุดิบล่วงหน้า · Coffee Fest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--espresso:#2b1d16;--coffee:#4a342a;--gold:#b8873f;--crema:#c69a6d;--paper:#faf6ef;--line:#e2d7c5;--ink:#2b1d16;--muted:#8a7a68;--hot:#c0603a;--cool:#5e7d8a;--green:#6f8a56}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Kanit',sans-serif;background:#efe7da;color:var(--ink);line-height:1.45;padding:22px 13px 70px;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px -24px rgba(43,29,22,.5)}
+  header{padding:22px 26px 18px;border-bottom:2px solid var(--espresso);background:linear-gradient(180deg,#fff,var(--paper))}
+  .brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--gold)}
+  h1{font-size:23px;font-weight:600;margin-top:3px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .chip{font-size:12.5px;background:#eadfce;color:var(--coffee);border-radius:8px;padding:5px 11px;font-weight:500}
+  .chip b{color:var(--espresso);font-weight:600}
+  .prog-wrap{padding:15px 26px 0}
+  .prog-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .prog-top b{color:var(--espresso);font-weight:600}
+  .bar{height:9px;background:#e8ddc9;border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--crema));border-radius:99px;transition:.3s}
+  section{padding:6px 26px 2px}
+  .sec-h{display:flex;align-items:center;gap:10px;margin:18px 0 6px;font-size:15px;font-weight:600}
+  .sec-h .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;flex:none}
+  .sec-h .tm{margin-left:auto;font-family:'Space Grotesk';font-size:12px;color:#fff;background:var(--coffee);border-radius:6px;padding:2px 9px;font-weight:600}
+  ul{list-style:none}
+  li{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid #efe7d8;cursor:pointer}
+  li:last-child{border-bottom:none}
+  .box{flex:none;width:23px;height:23px;border-radius:7px;border:2px solid var(--crema);background:#fff;display:grid;place-items:center;margin-top:1px;transition:.12s}
+  .box svg{width:13px;height:13px;opacity:0;transition:.12s}
+  li.done .box{background:var(--green);border-color:var(--green)}
+  li.done .box svg{opacity:1}
+  li.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:#cbbfa8}
+  .txt{font-size:14.5px}
+  .txt small{display:block;color:var(--muted);font-size:12.5px;text-decoration:none!important;margin-top:1px}
+  .note{margin:8px 26px 0;background:#fbf4e8;border:1px solid #ecdcbe;border-radius:10px;padding:12px 16px;font-size:12.5px;color:var(--coffee)}
+  .note b{color:var(--espresso)}
+  footer{padding:16px 26px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
+  button{font-family:'Kanit';font-size:13px;font-weight:500;border:none;border-radius:9px;padding:9px 15px;cursor:pointer}
+  .b-print{background:var(--espresso);color:#fff}.b-reset{background:#eadfce;color:var(--coffee)}
+  @media print{body{background:#fff;padding:0}.sheet{border:none;box-shadow:none}.btns{display:none}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="brand">RANGSAN COFFEE · PREP SHEET (MISE EN PLACE)</div>
+    <h1>เตรียมวัตถุดิบล่วงหน้า</h1>
+    <div class="meta">
+      <span class="chip">📍 <b>Coffee Fest B09</b></span>
+      <span class="chip">🗓️ <b>24–27 ธ.ค.</b></span>
+      <span class="chip">☕ พร้อมเสิร์ฟ <b>06:30</b></span>
+      <span class="chip">🕙 ขาย <b>10:00–20:00</b></span>
+    </div>
+  </header>
+
+  <div class="prog-wrap">
+    <div class="prog-top"><span>ความคืบหน้า</span><span><b id="pdone">0</b> / <span id="ptot">0</span></span></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#f3e8d0;color:var(--gold)">⏳</span>ล่วงหน้า (ก่อนงาน 2–3 วัน)<span class="tm">ของที่ต้องหมัก/บ่ม</span></div>
+    <ul data-sec="ahead">
+      <li><span class="box">✓</span><div class="txt">หมักเลมอนน้ำผึ้ง — ทำเป็นโหล <small>ใช้ 3 เมนู: อเมริกาโน่ฮันนี่เลมอน · ชาฮันนี่เลมอน · มัทฉะฮันนี่เลมอน · หมักให้เข้าเนื้อ เตรียมพอ 4 วัน</small></div></li>
+      <li><span class="box">✓</span><div class="txt">เตรียมโหล/ขวดแก้ว + ฆ่าเชื้อก่อนหมัก <small>เผื่อหลายโหล</small></div></li>
+      <li><span class="box">✓</span><div class="txt">ซื้อเลมอน + น้ำผึ้ง ให้พอหมักทั้งงาน <small>เลมอนเยอะกว่าปกติเพราะทำเป็นโหล</small></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#e9eef6;color:var(--cool)">🌙</span>เย็น/คืนก่อนงาน<span class="tm">เตรียมเบสที่เก็บได้</span></div>
+    <ul data-sec="night">
+      <li><span class="box">✓</span><div class="txt">ต้มเบสชาไทย + ผสมนมข้นหวาน/ข้นจืด <small>กรองแล้วพักเย็น เตรียมพอ 1 วัน</small></div></li>
+      <li><span class="box">✓</span><div class="txt">ต้มเบสชาเขียว / ชาใสหอมหมื่นลี้ / ชาไต้หวัน <small>กรองใส่ขวด แช่เย็น</small></div></li>
+      <li><span class="box">✓</span><div class="txt">ทำไซรัป/น้ำเชื่อม (ถ้าทำเอง)</div></li>
+      <li><span class="box">✓</span><div class="txt">เตรียมเบสโกโก้ (ละลายผง/ซอส)</div></li>
+      <li><span class="box">✓</span><div class="txt">ล้าง-เช็กเครื่องชง + เครื่องบด <small>พร้อมใช้เช้า</small></div></li>
+      <li><span class="box">✓</span><div class="txt">แช่นม/นมข้น/โซดา/ของสด ในตู้เย็น/กระติก</div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#f6e7df;color:var(--hot)">🌅</span>เช้าก่อนเปิด<span class="tm">ให้พร้อม 06:30</span></div>
+    <ul data-sec="morning">
+      <li><span class="box">✓</span><div class="txt">บดเมล็ด + dial-in ชิมช็อตเช็กรส <small>ตั้งเครื่องบดให้นิ่ง</small></div></li>
+      <li><span class="box">✓</span><div class="txt">ตีเบสมัทฉะ (ร่อนผง + ละลายน้ำอุ่น) <small>ชิซึโอกะ/พรีเมียม</small></div></li>
+      <li><span class="box">✓</span><div class="txt">หั่นสไลซ์มะนาว/เลมอน/ส้ม + คั้นน้ำ <small>เมนูส้ม/ฮันนี่เลมอน</small></div></li>
+      <li><span class="box">✓</span><div class="txt">เตรียมท็อปปิ้งใส่ขวดบีบ ติดป้าย <small>น้ำผึ้ง/คาราเมล/ช็อก/คีโต</small></div></li>
+      <li><span class="box">✓</span><div class="txt">เติมน้ำแข็งในกระติก</div></li>
+      <li><span class="box">✓</span><div class="txt">เตรียมนมใส่ขวด/ปั๊ม + นมข้นในขวดบีบ</div></li>
+      <li><span class="box">✓</span><div class="txt">จัด station: จุดกาแฟ → ชา → มัทฉะ → ท็อปปิ้ง</div></li>
+      <li><span class="box">✓</span><div class="txt">เรียงแก้ว+ฝา+หลอด พร้อมหยิบ</div></li>
+      <li><span class="box">✓</span><div class="txt">ชิมเช็กรสทุกเบสก่อนขาย ✅</div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#e9f0ea;color:var(--green)">🔄</span>ระหว่างวัน<span class="tm">เติม/รักษาคุณภาพ</span></div>
+    <ul data-sec="during">
+      <li><span class="box">✓</span><div class="txt">เติมน้ำแข็งทุกชั่วโมง</div></li>
+      <li><span class="box">✓</span><div class="txt">เติมนม/เบสชา เมื่อใกล้หมด (อย่าให้ขาด)</div></li>
+      <li><span class="box">✓</span><div class="txt">บดเมล็ดเพิ่มเป็นรอบ ไม่บดทิ้งไว้นาน</div></li>
+      <li><span class="box">✓</span><div class="txt">เช็กสต๊อก 10:00 ทุกวัน <small>ตามไทม์ไลน์ · เติมของให้พอถึงเย็น</small></div></li>
+      <li><span class="box">✓</span><div class="txt">เบสชา/ของสดเหลือท้ายวัน — เก็บเย็น/ทิ้งตามรอบ</div></li>
+    </ul>
+  </section>
+
+  <div class="note">
+    💡 <b>เบสชา/ของสด</b> เตรียมพอ <b>วันต่อวัน</b> จะได้ไม่เสีย (งาน 4 วันทำซ้ำทุกเช้า) · ปริมาณเบสอิงตามเป้าขาย/วัน ดูได้จาก <b>เครื่องคำนวณเตรียมของ</b>
+  </div>
+
+  <footer>
+    <span>RANGSAN COFFEE · เตรียมวัตถุดิบล่วงหน้า</span>
+    <div class="btns" style="display:flex;gap:8px">
+      <button class="b-reset" onclick="resetAll()">ล้างติ๊ก</button>
+      <button class="b-print" onclick="window.print()">🖨️ พิมพ์</button>
+    </div>
+  </footer>
+</div>
+<script>
+  const KEY="rangsan_prepsheet_v1";let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const lis=[...document.querySelectorAll("li")];
+  lis.forEach((li,i)=>{
+    const id=(li.closest("ul").dataset.sec)+"_"+i;li.dataset.id=id;
+    li.querySelector(".box").innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12l5 5L20 6"/></svg>';
+    if(st[id])li.classList.add("done");
+    li.addEventListener("click",()=>{li.classList.toggle("done");st[id]=li.classList.contains("done");save();upd();});
+  });
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function upd(){const d=lis.filter(l=>l.classList.contains("done")).length;document.getElementById("pdone").textContent=d;document.getElementById("ptot").textContent=lis.length;document.getElementById("fill").style.width=(d/lis.length*100)+"%";}
+  function resetAll(){st={};save();lis.forEach(l=>l.classList.remove("done"));upd();}
+  upd();
+</script>
+</body>
+</html>

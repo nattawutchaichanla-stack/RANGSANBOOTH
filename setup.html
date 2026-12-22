@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เช็คลิสต์วันเซ็ตบูธ · Coffee Fest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#2b1d16;--coffee:#4a342a;--gold:#b8873f;--crema:#c69a6d;
+    --paper:#faf6ef;--line:#e2d7c5;--ink:#2b1d16;--muted:#8a7a68;
+    --hot:#c0603a;--cool:#5e7d8a;--green:#6f8a56;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Kanit',sans-serif;background:#efe7da;color:var(--ink);line-height:1.5;padding:22px 14px 70px;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px -24px rgba(43,29,22,.5)}
+  header{padding:24px 26px 20px;border-bottom:2px solid var(--espresso);background:linear-gradient(180deg,#fff,var(--paper))}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--gold)}
+  h1{font-size:23px;font-weight:600;letter-spacing:-.01em;margin-top:3px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{font-size:12.5px;background:#eadfce;color:var(--coffee);border-radius:8px;padding:5px 11px;font-weight:500}
+  .chip b{font-weight:600;color:var(--espresso)}
+  .prog-wrap{padding:16px 26px 0}
+  .prog-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .prog-top b{color:var(--espresso);font-weight:600}
+  .bar{height:9px;background:#e8ddc9;border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--crema));border-radius:99px;transition:width .3s}
+  section{padding:8px 26px 4px}
+  .sec-h{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-size:15px;font-weight:600}
+  .sec-h .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;flex:none}
+  .sec-h .ct{margin-left:auto;font-size:12px;color:var(--muted);font-weight:400}
+  ul{list-style:none}
+  li{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid #efe7d8;cursor:pointer}
+  li:last-child{border-bottom:none}
+  .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--crema);background:#fff;display:grid;place-items:center;margin-top:1px;transition:.15s}
+  .box svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:.15s}
+  li.done .box{background:var(--green);border-color:var(--green)}
+  li.done .box svg{opacity:1;transform:scale(1)}
+  li.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:#cbbfa8}
+  .txt{font-size:14.5px}
+  .txt small{display:block;color:var(--muted);font-size:12.5px;text-decoration:none!important;margin-top:1px}
+  .qty{flex:none;font-family:'Space Grotesk';font-weight:600;font-size:12.5px;color:var(--coffee);background:#f0e7d6;border-radius:6px;padding:2px 8px;margin-top:2px;white-space:nowrap}
+  .note{margin:6px 26px 0;background:#fbf4e8;border:1px solid #ecdcbe;border-radius:10px;padding:13px 16px;font-size:13px;color:var(--coffee)}
+  .note b{color:var(--espresso)}
+  footer{padding:16px 26px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .btns{display:flex;gap:8px}
+  button{font-family:'Kanit';font-size:13px;font-weight:500;border:none;border-radius:9px;padding:9px 15px;cursor:pointer}
+  .b-print{background:var(--espresso);color:#fff}
+  .b-reset{background:#eadfce;color:var(--coffee)}
+  @media print{body{background:#fff;padding:0}.sheet{border:none;box-shadow:none}.btns{display:none}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="top">
+      <div>
+        <div class="brand">RANGSAN COFFEE · SET-UP DAY</div>
+        <h1>เช็คลิสต์วันเซ็ตบูธ</h1>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="chip">📍 <b>Coffee Fest</b></span>
+      <span class="chip">🛠️ วันเซ็ต <b>10:00–17:00</b> (ยังไม่เปิดขาย)</span>
+      <span class="chip">🗓️ วันงานจริง <b>24–27 ธ.ค.</b> (4 วัน)</span>
+      <span class="chip">📐 บูธ <b>2×2 ม.</b></span>
+    </div>
+  </header>
+
+  <div class="prog-wrap">
+    <div class="prog-top"><span>ความคืบหน้า</span><span><b id="pdone">0</b> / <span id="ptot">0</span></span></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#f6e7df;color:var(--hot)">📦</span>1. ขนของขึ้นรถ / ขึ้นบูธ<span class="ct">อุปกรณ์หลัก</span></div>
+    <ul data-sec="haul">
+      <li><span class="box">✓</span><div class="txt">เครื่องชงเอสเพรสโซ่ <small>พันกันกระแทก + ปลั๊ก/สายไฟ</small></div><span class="qty">1</span></li>
+      <li><span class="box">✓</span><div class="txt">เครื่องบดกาแฟ <small>ใช้ตัวเดียว</small></div><span class="qty">1</span></li>
+      <li><span class="box">✓</span><div class="txt">แทมเปอร์ + ด้ามชง + ที่เคาะกาก</div><span class="qty">1 ชุด</span></li>
+      <li><span class="box">✓</span><div class="txt">เหยือกตีฟอง / เชคเกอร์ / ที่ตวง</div><span class="qty">2–3</span></li>
+      <li><span class="box">✓</span><div class="txt">กาต้มน้ำร้อน / ดริปเปอร์ (ถ้าใช้)</div><span class="qty">1</span></li>
+      <li><span class="box">✓</span><div class="txt">ถังน้ำแข็ง / คูลเลอร์เก็บความเย็น</div><span class="qty">1–2</span></li>
+      <li><span class="box">✓</span><div class="txt">ปลั๊กพ่วง + รางไฟ + เทปกันสะดุด <small>บูธมาตรฐานปลั๊กจำกัด</small></div><span class="qty">2</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#eef1e8;color:var(--green)">🫘</span>2. วัตถุดิบ 6 เมนู (เตรียมให้พอ 4 วัน)<span class="ct">เช็คสต๊อกก่อนขน</span></div>
+    <ul data-sec="stock">
+      <li><span class="box">✓</span><div class="txt">เมล็ดกาแฟชง — ศรีนวล <small>เอสเพรสโซ่เย็น / อเมริกาโน่</small></div><span class="qty">พอ 4 วัน</span></li>
+      <li><span class="box">✓</span><div class="txt">เมล็ดสำรอง — Maew Blow / Amethyst Rum</div><span class="qty">เผื่อ</span></li>
+      <li><span class="box">✓</span><div class="txt">ผงโกโก้ / ผงมัทฉะ</div><span class="qty">พอ 4 วัน</span></li>
+      <li><span class="box">✓</span><div class="txt">ชาไทย / ชาเขียว (ใบ/ผง)</div><span class="qty">พอ 4 วัน</span></li>
+      <li><span class="box">✓</span><div class="txt">นม (จืด/ข้นหวาน/ข้นจืด) + ครีมเทียม</div><span class="qty">พอ 4 วัน</span></li>
+      <li><span class="box">✓</span><div class="txt">ไซรัป / น้ำเชื่อม / น้ำตาล</div><span class="qty">พอ 4 วัน</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#eceef6;color:var(--cool)">🥤</span>3. ของใช้สิ้นเปลือง<span class="ct">เตรียมเผื่อ</span></div>
+    <ul data-sec="consum">
+      <li><span class="box">✓</span><div class="txt">แก้ว (ร้อน/เย็น) + ฝา + หลอด</div><span class="qty">เผื่อ 4 วัน</span></li>
+      <li><span class="box">✓</span><div class="txt">ถุงหิ้ว / กระดาษเช็ด / ทิชชู่</div><span class="qty">—</span></li>
+      <li><span class="box">✓</span><div class="txt">ผ้าเช็ด / น้ำยาล้าง / ถุงขยะ</div><span class="qty">—</span></li>
+      <li><span class="box">✓</span><div class="txt">น้ำดื่ม / น้ำใช้ (แกลลอน)</div><span class="qty">2–3</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#f6e7df;color:var(--hot)">🏗️</span>4. ติดตั้ง & เซ็ตบูธ (ตามผัง 2×2)<span class="ct">หน้างาน</span></div>
+    <ul data-sec="setup">
+      <li><span class="box">✓</span><div class="txt">วางโต๊ะบาร์ 1.5 ม. หน้าบูธ คลุมผ้าขาว</div></li>
+      <li><span class="box">✓</span><div class="txt">ติดตั้งเครื่องชง(ซ้าย)→บด→ผสม→จุดยื่น(ขวา)</div></li>
+      <li><span class="box">✓</span><div class="txt">เดินสายไฟให้พ้นทางเดิน ติดเทปกันสะดุด</div></li>
+      <li><span class="box">✓</span><div class="txt">จัดชั้นหลัง: แก้ว/สต๊อก/น้ำแข็ง/ถังขยะ</div></li>
+      <li><span class="box">✓</span><div class="txt">ติดป้ายชื่อบูธ (fascia) RANGSAN</div></li>
+      <li><span class="box">✓</span><div class="txt">ตั้งป้ายเมนู 6 เมนู ให้ลูกค้าเห็นชัด</div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#e9f0ea;color:var(--green)">🔌</span>5. ทดสอบก่อนกลับ<span class="ct">ให้พร้อมวัน 24</span></div>
+    <ul data-sec="test">
+      <li><span class="box">✓</span><div class="txt">เสียบไฟ — เครื่องชงร้อน/ทำงานปกติ</div></li>
+      <li><span class="box">✓</span><div class="txt">ลองชง 1 ช็อต เช็ครส/แรงดัน</div></li>
+      <li><span class="box">✓</span><div class="txt">เช็คน้ำเข้า-น้ำทิ้ง ไม่รั่วไม่ตัน</div></li>
+      <li><span class="box">✓</span><div class="txt">ไฟบูธ/ปลั๊กพ่วงไม่ทริป</div></li>
+      <li><span class="box">✓</span><div class="txt">📞 เช็ค/จองน้ำแข็งสำหรับวันงาน (24–27)</div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="ic" style="background:#f0e7da;color:var(--muted)">🔒</span>6. ก่อนออกจากงาน<span class="ct">เก็บให้เรียบร้อย</span></div>
+    <ul data-sec="close">
+      <li><span class="box">✓</span><div class="txt">เก็บของมีค่า/เครื่องชงถ้างานไม่มีรปภ.เฝ้า</div></li>
+      <li><span class="box">✓</span><div class="txt">ถอดปลั๊ก/ปิดไฟ/ปิดน้ำ</div></li>
+      <li><span class="box">✓</span><div class="txt">ถ่ายรูปบูธที่เซ็ตไว้ ส่งเข้าไลน์ทีม</div></li>
+      <li><span class="box">✓</span><div class="txt">นัดเวลาทีม + คนขับ วันแรก (24 ธ.ค.)</div></li>
+    </ul>
+  </section>
+
+  <div class="note">
+    💡 <b>เผื่อสต๊อก 4 วัน:</b> วัน 24–27 เป็นงานจริง เตรียมวัตถุดิบเผื่อ แต่ของสด (นม/น้ำแข็ง) ทยอยเติมรายวัน จะได้ไม่เสีย · ตั้งเป้าขายแต่ละวันแล้วเช็คจำนวนในแอปเช็คสต๊อกได้
+  </div>
+
+  <footer>
+    <span>RANGSAN COFFEE · เช็คลิสต์วันเซ็ตบูธ</span>
+    <div class="btns">
+      <button class="b-reset" onclick="resetAll()">ล้างติ๊ก</button>
+      <button class="b-print" onclick="window.print()">🖨️ พิมพ์</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const KEY="rangsan_setup_checklist_v1";
+  let state={};
+  try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){state={}}
+  const lis=[...document.querySelectorAll("li")];
+  lis.forEach((li,i)=>{
+    const id=(li.closest("ul").dataset.sec||"s")+"_"+i;
+    li.dataset.id=id;
+    if(state[id])li.classList.add("done");
+    li.addEventListener("click",()=>{
+      li.classList.toggle("done");
+      state[id]=li.classList.contains("done");
+      save();update();
+    });
+  });
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function update(){
+    const done=lis.filter(l=>l.classList.contains("done")).length;
+    document.getElementById("pdone").textContent=done;
+    document.getElementById("ptot").textContent=lis.length;
+    document.getElementById("fill").style.width=(done/lis.length*100)+"%";
+  }
+  function resetAll(){state={};save();lis.forEach(l=>l.classList.remove("done"));update()}
+  update();
+</script>
+</body>
+</html>
