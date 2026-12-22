@@ -3916,6 +3916,7 @@ let staff = [];
 let staffEvents = [];
 let currentStaffEventId = null;
 const STAFF_EVENTS_SEED = [
+  { id:"ev_coffeefest", name:"Coffee Fest · บูธ B09 QSNCC (24–27 ธ.ค.)" },
   { id:"ev_nov23", name:"Coffee Catering · SCG ฝั่งใต้ (180 แก้ว)" },
   { id:"ev_nov19", name:"งานออกบูธ 19 พ.ย. (70 แก้ว)" },
   { id:"ev_seacon", name:"Seacon Bangkae (22 ก.ค.–2 ส.ค.)" },
@@ -3924,14 +3925,16 @@ const STAFF_EVENTS_SEED = [
   { id:"ev_scg2026", name:"SCG Dealer Communication 2026" }
 ];
 // งานเก่าที่ซ่อนไว้ในแท็บทีมงาน (เหลือเฉพาะงานกำลังจะมา) — ข้อมูลไม่ถูกลบ แค่ไม่แสดง
-const STAFF_EVENTS_HIDE = ["ev_nov19","ev_seacon","ev_taladchic","ev_training","ev_scg2026"];
+const STAFF_EVENTS_HIDE = ["ev_nov23","ev_nov19","ev_seacon","ev_taladchic","ev_training","ev_scg2026"];
 function visibleStaffEvents(){ return staffEvents.filter(e => !STAFF_EVENTS_HIDE.includes(e.id)); }
 // วันจริงของงาน (สำหรับปุ่มลัดวันที่) — "เรียลทาม" ตามวันงานจริง
-const STAFF_EVENT_DATES = { ev_nov19: ["19 พ.ย. 69"], ev_nov23: ["23 พ.ย. 69"] };
+const STAFF_EVENT_DATES = { ev_nov19: ["19 พ.ย. 69"], ev_nov23: ["23 พ.ย. 69"], ev_coffeefest: ["24 ธ.ค. 69","25 ธ.ค. 69","26 ธ.ค. 69","27 ธ.ค. 69"] };
 function curStaff(){ return staff.filter(s => (s.eventId || "ev_seacon") === currentStaffEventId); }
 let staffRoster = [];
 const STAFF_ROSTER_KEY = "rangsan-booth-staff-roster-v1";
-const STAFF_ROSTER_SEED = ["พี่ตั้ม","พี่โจ","น้องแสตมป์","น้องหมวย","พี่เซนต์","พี่น้ำแข็ง","พี่เฟิร์ส","น้องปลายฝน"];
+const STAFF_ROSTER_SEED = ["พี่โจ","น้องแสตมป์","พี่น้ำแข็ง","พี่ฮันนี่","พี่ปีเตอร์","พี่ตอง","น้องยุ้ย","พี่ตั้ม","น้องหมวย","พี่เซนต์","พี่เฟิร์ส","น้องปลายฝน"];
+// ทีม Coffee Fest — ชื่อที่ต้องมีในรายชื่อเสมอ (เติมแม้บันทึกเดิมมีอยู่แล้ว)
+const COFFEEFEST_ROSTER = ["พี่โจ","น้องแสตมป์","พี่น้ำแข็ง","พี่ฮันนี่","พี่ปีเตอร์","พี่ตอง","น้องยุ้ย"];
 const ROLE_MAP = {
   "พี่น้ำแข็ง": "ถ่ายคอนเทนต์ / แคชเชียร์",
   "พี่เซนต์": "บาริสต้า (ผสมเครื่องดื่ม)",
@@ -6969,6 +6972,10 @@ async function loadAll(){
   // add any names used in shifts that aren't in the roster yet
   staff.forEach(s => {
     if(s.name && !staffRoster.includes(s.name)){ staffRoster.push(s.name); rosterChanged = true; }
+  });
+  // ensure Coffee Fest team names exist in roster (even if roster already saved)
+  COFFEEFEST_ROSTER.forEach(nm => {
+    if(!staffRoster.includes(nm)){ staffRoster.push(nm); rosterChanged = true; }
   });
   if(rosterChanged) await saveStaffRoster();
 
