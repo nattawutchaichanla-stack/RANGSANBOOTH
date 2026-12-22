@@ -4009,7 +4009,7 @@ const STAFF_EVENTS_SEED = [
 const STAFF_EVENTS_HIDE = ["ev_nov23","ev_nov19","ev_seacon","ev_taladchic","ev_training","ev_scg2026"];
 function visibleStaffEvents(){ return staffEvents.filter(e => !STAFF_EVENTS_HIDE.includes(e.id)); }
 // วันจริงของงาน (สำหรับปุ่มลัดวันที่) — "เรียลทาม" ตามวันงานจริง
-const STAFF_EVENT_DATES = { ev_nov19: ["19 พ.ย. 69"], ev_nov23: ["23 พ.ย. 69"], ev_coffeefest: ["24 ธ.ค. 69","25 ธ.ค. 69","26 ธ.ค. 69","27 ธ.ค. 69"] };
+const STAFF_EVENT_DATES = { ev_nov19: ["19 พ.ย. 69"], ev_nov23: ["23 พ.ย. 69"], ev_coffeefest: ["23 ธ.ค. 69","24 ธ.ค. 69","25 ธ.ค. 69","26 ธ.ค. 69","27 ธ.ค. 69"] };
 function curStaff(){ return staff.filter(s => (s.eventId || "ev_seacon") === currentStaffEventId); }
 let staffRoster = [];
 const STAFF_ROSTER_KEY = "rangsan-booth-staff-roster-v1";
@@ -4152,6 +4152,9 @@ const STAFF_COFFEEFEST_SHIFTS = [
   { id:"st_cf27_6", eventId:"ev_coffeefest", date:"27 ธ.ค. 69", time:"14:00-20:30", name:"พี่ปีเตอร์", role:"แคชเชียร์ / เก็บรายชื่อลูกค้า", status:"pending" },
   { id:"st_cf27_7", eventId:"ev_coffeefest", date:"27 ธ.ค. 69", time:"14:00-20:30", name:"พี่ตอง", role:"ผสมเครื่องดื่ม", status:"pending" }
 ];
+// วันติดตั้งบูธ 23 ธ.ค. — ใส่ครั้งเดียว
+const STAFF_CFSETUP_SEED_KEY = "rangsan-booth-staff-cfsetup-seeded-v1";
+const STAFF_CFSETUP_SHIFTS = ["พี่ฮันนี่","พี่น้ำแข็ง","พี่โจ"].map((name,i) => ({ id:"st_cf23_"+(i+1), eventId:"ev_coffeefest", date:"23 ธ.ค. 69", time:"เริ่ม 08:00", name, role:"ติดตั้งบูธ", status:"confirmed" }));
 const STAFF_SEED_REMOVE_IDS = ["st_seed30","st_seed31","st_seed32","st_seed26"];
 
 const MENU_DATA = [
@@ -7094,6 +7097,15 @@ async function loadAll(){
     });
     await saveStaff();
     try{ await window.storage.set(STAFF_COFFEEFEST_SEED_KEY, "done", true); }catch(e){}
+  }
+  let cfSetupSeeded = false;
+  try{ const rsu = await window.storage.get(STAFF_CFSETUP_SEED_KEY, true); cfSetupSeeded = !!(rsu && rsu.value === "done"); }catch(e){}
+  if(!cfSetupSeeded){
+    // ใส่ไว้หน้าสุด ให้วันที่ 23 แสดงก่อน 24–27
+    const addSetup = STAFF_CFSETUP_SHIFTS.filter(x => !staff.some(s => s.eventId === x.eventId && s.date === x.date && s.name === x.name));
+    staff = addSetup.map(x => ({...x})).concat(staff);
+    await saveStaff();
+    try{ await window.storage.set(STAFF_CFSETUP_SEED_KEY, "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
