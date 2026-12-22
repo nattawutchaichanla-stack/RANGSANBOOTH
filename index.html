@@ -2242,6 +2242,15 @@
         <a class="cf-link" href="./cost.html" target="_blank" rel="noopener">💰 คิดต้นทุนเมนู</a>
       </div>
     </div>
+    <style>
+      .tmv-box{margin-top:14px;margin-bottom:14px;background:#fbf8f0;border:1px solid rgba(43,29,22,.12);border-radius:18px;padding:16px 18px;color:#2b1d16}
+      .tmv-ttl{font-size:16px;font-weight:700;margin-bottom:4px}
+      .tmv-day{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 0;border-top:1px solid rgba(43,29,22,.1);font-size:14px;line-height:1.6}
+      .tmv-time{display:inline-block;min-width:88px;color:#6d5d4c;font-size:12.5px}
+      .tmv-none{font-size:13.5px;color:#6d5d4c;padding:6px 0}
+    </style>
+    <div class="tmv-box"><div class="tmv-ttl">☕ ใครลง Coffee Fest</div><div id="home-team-cf"></div></div>
+    <div class="tmv-box"><div class="tmv-ttl">🔥 ใครลงคั่วเข้ม</div><div id="home-team-kk"></div></div>
     <div class="home-footer">บริษัท ไชยจันลา จำกัด · RANGSAN Coffee</div>
   </div>
 
@@ -2335,6 +2344,7 @@
       <button id="tl-line-btn" class="tl-line-btn">💬 สรุปแผนงานลงไลน์</button>
     </div>
 
+    <div id="tl-team" class="tmv-box" style="display:none"></div>
     <div class="timeline" id="timeline"></div>
 
     <div class="add-section-card tl" id="tl-add-block">
@@ -3704,6 +3714,7 @@ const TL_SCG2026_SEED_KEY = "rangsan-booth-tl-scg2026-seeded-v1";
 const TL_SCGBEWELL_SEED_KEY = "rangsan-booth-tl-scgbewell-seeded-v1";
 const TL_NOV19_SEED_KEY = "rangsan-booth-tl-nov19-seeded-v5";
 const TL_NOV23_SEED_KEY = "rangsan-booth-tl-nov23-seeded-v3";
+const TL_KHUAKHEM_SEED_KEY = "rangsan-booth-tl-khuakhem-seeded-v1";
 const TL_COFFEEFEST_SEED_KEY = "rangsan-booth-tl-coffeefest-seeded-v1";
 const TL_SCG2026_BLOCKS = [
   { id:"scg26_setup", time:"09:00", title:"Set up · เข้าจัดร้าน",
@@ -3964,8 +3975,18 @@ const TL_COFFEEFEST_BLOCKS = [
       {id:"cf_i6", label:"ทีมงาน: จัดเวรในแท็บทีมงาน (24–27 ธ.ค.)"}
     ]}
 ];
+const TL_KHUAKHEM_BLOCKS = [
+  { id:"kk_run", time:"24–25 ธ.ค.", title:"ประจำคั่วเข้ม", items:[
+    {id:"kk_r1", label:"⚠️ รอระบุ: เวลาและสถานที่"}
+  ]},
+  { id:"kk_pack", time:"26 ธ.ค.", title:"เก็บของคั่วเข้มกลับ", items:[
+    {id:"kk_p1", label:"เก็บของขึ้นรถ เช็กจำนวนให้ครบก่อนออก"},
+    {id:"kk_p2", label:"ถ่ายรูปพื้นที่หลังเก็บ ส่งไลน์ทีม"}
+  ]}
+];
 const TL_PROJECTS_SEED = [
-  { id:"tl_coffeefest", name:"Coffee Fest · บูธ B09 QSNCC (24–27 ธ.ค.)", date:"24 ธ.ค. 2569", archived:false },
+  { id:"tl_coffeefest", name:"Coffee Fest · บูธ B09 QSNCC (24–27 ธ.ค.)", date:"24 ธ.ค. – 27 ธ.ค. 2569", archived:false },
+  { id:"tl_khuakhem", name:"คั่วเข้ม (24–26 ธ.ค.)", date:"24 ธ.ค. – 26 ธ.ค. 2569", archived:false },
   { id:"tl_nov23", name:"Coffee Catering · SCG ฝั่งใต้ (180 แก้ว)", date:"23 พ.ย. 2569", archived:false },
   { id:"tl_nov19", name:"งานออกบูธ 19 พ.ย. (70 แก้ว)", date:"19 พ.ย. 2569", archived:false },
   { id:"tl_scgbewell", name:"SCG BEWELL & HEALTHY CLUB (70 แก้ว)", date:"10 ก.ค. 2569", archived:false },
@@ -4880,7 +4901,39 @@ function buildTimeline(){
   return blocks;
 }
 
+// รายชื่อทีมแบบสด — ดึงจากแท็บทีมงาน แก้ที่เดียวเปลี่ยนทุกหน้า
+const TL_TEAM_EVENT = { tl_coffeefest:"ev_coffeefest", tl_khuakhem:"ev_khuakhem" };
+function teamByDay(evId){
+  const days = {};
+  staff.filter(s => s.eventId === evId && s.name && s.status !== "unavailable").forEach(s => {
+    const d = (s.date || "").replace(/\s*69$/, "") || "ไม่ระบุวัน";
+    (days[d] = days[d] || []).push(s);
+  });
+  return Object.keys(days).sort((a,b) => (parseInt(a)||99) - (parseInt(b)||99)).map(d => {
+    const slots = {};
+    days[d].slice().sort((a,b) => (a.time||"").localeCompare(b.time||"")).forEach(s => { const t = s.time || ""; (slots[t] = slots[t] || []).push(s.name); });
+    return { day:d, slots:Object.keys(slots).map(t => ({ time:t, names:slots[t] })) };
+  });
+}
+function teamDaysHtml(evId){
+  return teamByDay(evId).map(d => '<div class="tmv-day"><b>' + escapeHtml(d.day) + '</b><div>'
+    + d.slots.map(x => '<div>' + (x.time ? '<span class="tmv-time">' + escapeHtml(x.time) + '</span> ' : '') + escapeHtml(x.names.join(", ")) + '</div>').join("")
+    + '</div></div>').join("");
+}
+function renderTeamViews(){
+  const none = '<div class="tmv-none">ยังไม่มีรายชื่อ เพิ่มได้ในแท็บทีมงาน</div>';
+  const cf = document.getElementById("home-team-cf"), kk = document.getElementById("home-team-kk");
+  if(cf) cf.innerHTML = teamDaysHtml("ev_coffeefest") || none;
+  if(kk) kk.innerHTML = teamDaysHtml("ev_khuakhem") || none;
+  const box = document.getElementById("tl-team"), ev = TL_TEAM_EVENT[currentTlProjectId];
+  if(box){
+    box.style.display = ev ? "block" : "none";
+    if(ev) box.innerHTML = '<div class="tmv-ttl">👥 ทีมงานงานนี้</div>' + (teamDaysHtml(ev) || none);
+  }
+}
+
 function renderTimeline(){
+  renderTeamViews();
   renderTlProjects();
   const blocks = buildTimeline();
   const el = document.getElementById("timeline");
@@ -6018,6 +6071,7 @@ function renderStaff(){
   renderStaffRoster();
   renderStaffDashboard();
   renderTeamReport();
+  renderTeamViews();
 
   const src = curStaff();
   if(!src.length){
@@ -6933,6 +6987,17 @@ async function loadAll(){
     try{ await window.storage.set(TL_NOV23_SEED_KEY, "done", true); }catch(e){}
     if(currentTlProjectId === "tl_nov23") tlCustom = tlDataAll["tl_nov23"];
   }
+  // ช่วงวันงานให้ครบ 24–27 (เดิมใส่วันเดียว แบนเนอร์จะหายหลังวันที่ 24)
+  tlProjects.forEach(p => { if(p.id === "tl_coffeefest" && p.date === "24 ธ.ค. 2569"){ p.date = "24 ธ.ค. – 27 ธ.ค. 2569"; tlChanged = true; } });
+  let kkTlSeeded = false;
+  try{ const rkt = await window.storage.get(TL_KHUAKHEM_SEED_KEY, true); kkTlSeeded = !!(rkt && rkt.value === "done"); }catch(e){}
+  if(!kkTlSeeded){
+    if(!tlDataAll["tl_khuakhem"]) tlDataAll["tl_khuakhem"] = emptyTlData();
+    if(!tlDataAll["tl_khuakhem"].customBlocks.length) tlDataAll["tl_khuakhem"].customBlocks = JSON.parse(JSON.stringify(TL_KHUAKHEM_BLOCKS));
+    tlChanged = true;
+    try{ await window.storage.set(TL_KHUAKHEM_SEED_KEY, "done", true); }catch(e){}
+    if(currentTlProjectId === "tl_khuakhem") tlCustom = tlDataAll["tl_khuakhem"];
+  }
   // seed Coffee Fest · บูธ B09 QSNCC (24–27 ธ.ค.) once
   let cfSeeded = false;
   try{ const rscf = await window.storage.get(TL_COFFEEFEST_SEED_KEY, true); cfSeeded = rscf && rscf.value === "done"; }catch(e){ cfSeeded = false; }
@@ -7652,6 +7717,12 @@ function buildTlLineSummary(){
   const blocks = (typeof buildTimeline === "function") ? buildTimeline() : [];
   let out = "📋 แผนงานออกบูธ — " + name + "\n";
   if(date) out += "📅 " + date + "\n";
+  const tmEv = proj ? TL_TEAM_EVENT[proj.id] : null;
+  const tmDays = tmEv ? teamByDay(tmEv) : [];
+  if(tmDays.length){
+    out += "━━━━━━━━━━━━━\n👥 ทีมงาน\n";
+    tmDays.forEach(d => { out += d.day + ": " + d.slots.map(x => (x.time ? x.time + " " : "") + x.names.join(", ")).join(" | ") + "\n"; });
+  }
   out += "━━━━━━━━━━━━━\n";
   blocks.forEach(b => {
     const t = String(b.time || "").trim();
