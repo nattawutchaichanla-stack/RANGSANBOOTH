@@ -4804,6 +4804,7 @@ const DY_TASKS = {
   leads:[["ทั้งวัน","เก็บชื่อและเบอร์ลูกค้าที่สนใจ"]],
   sum:[["20:10","สรุปยอดขายวันนี้ (แก้ว / เงินสด / โอน) ส่งไลน์"]],
   setup:[["13:00","ถึงบูธ B09 พร้อมของ"],["13:15","รอพี่โจยืนยันเรื่องไฟก่อน ค่อยเสียบเครื่อง"],["บ่าย","จัดโต๊ะ เครื่อง ป้าย ตามผังบูธ"],["ก่อนกลับ","ถ่ายรูปบูธส่งไลน์ เก็บของมีค่ากลับ"]],
+  lead:[["บ่าย","ตามเรื่องไฟกับพี่โจ ให้ได้คำตอบก่อนเสียบเครื่อง"],["บ่าย","เช็กของครบตามลิสต์ \"ของ Coffee Fest\" ในแอป"],["บ่าย","เช็กโต๊ะ เครื่อง ป้าย ตรงผัง และไม่ผิดข้อห้ามของผู้จัด"],["บ่าย","ดูทดสอบเครื่อง ชิมช็อตจริงก่อนจบงาน"],["ก่อนกลับ","จดของที่ขาด ต้องเอามาพรุ่งนี้"],["ก่อนกลับ","เช็กว่าทุกคนติ๊กงานครบ แล้วส่งสรุปรวมเข้ากลุ่มไลน์"]],
   end27:[["20:00","แพ็กของในส่วนของตัวเองลงลัง"],["20:45","ถอดปลั๊กทุกจุดก่อนตัดไฟ 21:00"],["21:00","ช่วยขนของขึ้นรถ"],["24:00","ทำความสะอาด คืนพื้นที่ (ต้องเสร็จก่อนเวลานี้)"]],
   kk:[["06:00","ถึงร้าน เปิดร้าน เตรียมบาร์"],["ทั้งวัน","ขายตามปกติ เติมของ"],["14:30","ปิดยอด นับเงินสด + โอน"],["15:00","ทำความสะอาด เก็บร้าน แจ้งของที่ต้องเติม"]],
   kkend:[["15:00","ปิดร้าน นับของทั้งหมดก่อนขน"],["15:00","เก็บของคั่วเข้มขึ้นรถให้ครบ"],["ก่อนกลับ","ขนของกลับถึงที่เก็บ ถ่ายรูปส่งไลน์"]],
@@ -4812,7 +4813,7 @@ const DY_TASKS = {
 function dyTasks(s, day){
   const r = s.role || "", g = [];
   if(s.eventId === "ev_khuakhem"){ g.push("kk"); if(/เก็บของ/.test(r)) g.push("kkend"); }
-  else if(day === 23) g.push("setup");
+  else if(day === 23) g.push(/ภาพรวม/.test(r) ? "lead" : "setup");
   else {
     g.push("in");
     if(/สกัด|บาริสต้า/.test(r)) g.push("bar");
@@ -4842,12 +4843,13 @@ const dyKey = (day, s) => day + "_" + (s.eventId === "ev_khuakhem" ? "kk" : "cf"
 function dyPeople(day){
   const seen = {};
   return staff.filter(s => (s.eventId === "ev_coffeefest" || s.eventId === "ev_khuakhem") && s.name && s.status !== "unavailable" && parseInt(s.date) === day)
-    .filter(s => { const k = dyKey(day, s); if(seen[k]) return false; seen[k] = 1; return true; });
+    .filter(s => { const k = dyKey(day, s); if(seen[k]) return false; seen[k] = 1; return true; })
+    .sort((a,b) => /ภาพรวม/.test(b.role || "") - /ภาพรวม/.test(a.role || ""));
 }
 const dyDoc = k => dyDocs[k] || (dyDocs[k] = { done:{}, note:"" });
 function dyReport(day, s, full){
   const d = dyDoc(dyKey(day, s)), ts = dyTasks(s, day), left = ts.filter(t => !d.done[t.id]);
-  const L = [(full ? "" : "📋 รายงานงาน " + day + " ธ.ค.\n") + "👤 " + s.name + " · " + (s.eventId === "ev_khuakhem" ? "คั่วเข้ม" : "Coffee Fest B09"), "เสร็จ " + (ts.length - left.length) + "/" + ts.length + (left.length ? "" : " ครบ ✅")];
+  const L = [(full ? "" : "📋 รายงานงาน " + day + " ธ.ค.\n") + "👤 " + s.name + " · " + (s.eventId === "ev_khuakhem" ? "คั่วเข้ม" : "Coffee Fest B09") + (/ภาพรวม/.test(s.role || "") ? " · ดูภาพรวม" : ""), "เสร็จ " + (ts.length - left.length) + "/" + ts.length + (left.length ? "" : " ครบ ✅")];
   if(full){ if(left.length && left.length < ts.length) L.push("ค้าง: " + left.map(t => t.label).join(", ")); }
   else ts.forEach(t => L.push((d.done[t.id] ? "✅ " : "⬜ ") + t.t + " " + t.label));
   const pn = dyPhotos(d, ts).length; if(pn) L.push("📷 มีรูปหลักฐาน " + pn + " รูป");
@@ -5037,7 +5039,7 @@ async function dyDraw(day, ppl, all){
     ppl.forEach((s,i) => {
       const d = dyDoc(dyKey(day, s)), ts = dyTasks(s, day), left = ts.filter(t => !d.done[t.id]), n = ts.length - left.length;
       right(n + "/" + ts.length, y + 42, 38, left.length ? "#b04a24" : "#3f6b4f");
-      text(s.name + " · " + (s.eventId === "ev_khuakhem" ? "คั่วเข้ม" : "Coffee Fest"), P, 36, "#2b1d16", { b:1, w:W - 2*P - 150 });
+      text(s.name + " · " + (s.eventId === "ev_khuakhem" ? "คั่วเข้ม" : "Coffee Fest") + (/ภาพรวม/.test(s.role || "") ? " · ดูภาพรวม" : ""), P, 36, "#2b1d16", { b:1, w:W - 2*P - 150 });
       if(!n) text("ยังไม่เริ่มติ๊ก", P, 29, "#6a574c"); else if(left.length) text("ค้าง: " + left.map(t => t.label).join(", "), P, 29, "#6a574c"); else text("ครบทุกงาน", P, 29, "#3f6b4f");
       if(d.note && d.note.trim()) text("หมายเหตุ: " + d.note.trim(), P, 29, "#2b1d16");
       if(i < ppl.length - 1) rule();
@@ -7743,6 +7745,15 @@ async function loadAll(){
     staff.forEach(s => { if(s.eventId === "ev_coffeefest" && s.date === "23 ธ.ค. 69" && s.name === "พี่โจ" && s.role === "ติดตั้งบูธ") s.role = "ติดต่อเรื่องไฟลงบูธ / ติดตั้งบูธ"; });
     await saveStaff();
     try{ await window.storage.set("rangsan-staff-jo-power23-v1", "done", true); }catch(e){}
+  }
+  let tong23Done = false;
+  try{ const rt23 = await window.storage.get("rangsan-staff-tong23-v1", true); tong23Done = !!(rt23 && rt23.value === "done"); }catch(e){}
+  if(!tong23Done){
+    const ex = staff.find(s => s.eventId === "ev_coffeefest" && s.date === "23 ธ.ค. 69" && s.name === "พี่ตอง");
+    if(ex) ex.role = "ดูภาพรวมทั้งหมด";
+    else staff.push({ id:"st_cftong23", eventId:"ev_coffeefest", date:"23 ธ.ค. 69", time:"", name:"พี่ตอง", role:"ดูภาพรวมทั้งหมด", status:"confirmed" });
+    await saveStaff();
+    try{ await window.storage.set("rangsan-staff-tong23-v1", "done", true); }catch(e){}
   }
   if(evChanged) await saveStaffEvents();
 
