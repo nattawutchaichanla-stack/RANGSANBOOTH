@@ -2266,6 +2266,40 @@
       #sections .cl-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
     </style>
     <div id="cl-view" class="cl-view"></div>
+    <style>
+      .cl-vbtn{padding:4px 6px;line-height:1.3}
+      #cl-daily{display:none}
+      .cl-daymode #cl-daily{display:block}
+      .cl-daymode #stats-row,.cl-daymode .progress-box,.cl-daymode #sections,.cl-daymode .cl-archive-row,.cl-daymode #cl-archive-list,.cl-daymode .add-section-card,.cl-daymode .reset-btn,.cl-daymode .backup-row,.cl-daymode .backup-note,.cl-daymode .pdf-btn{display:none !important}
+      .dy-row{display:flex;gap:6px;margin-bottom:10px}
+      .dy-day{flex:1;min-height:52px;border-radius:12px;border:1.5px solid rgba(43,29,22,.2);background:#fbf8f0;color:#2b1d16;font:inherit;font-size:13px;line-height:1.25;cursor:pointer;padding:4px 0}
+      .dy-day b{display:block;font-size:18px}
+      .dy-day.on{background:#b04a24;border-color:#b04a24;color:#fff}
+      .dy-who{display:block;font-size:14px;font-weight:600;color:#2b1d16;margin-bottom:12px}
+      .dy-who select{display:block;width:100%;min-height:48px;margin-top:4px;border-radius:12px;border:1.5px solid rgba(43,29,22,.3);background:#fff;color:#2b1d16;font:inherit;font-size:16px;padding:0 12px}
+      .dy-card{background:#fbf8f0;color:#2b1d16;border:1px solid rgba(43,29,22,.18);border-radius:14px;margin-bottom:10px;overflow:hidden}
+      .dy-card summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;min-height:56px}
+      .dy-card summary::-webkit-details-marker{display:none}
+      .dy-nm{flex:1;min-width:0;font-weight:700;font-size:16px;line-height:1.35}
+      .dy-nm small{display:block;font-weight:400;font-size:13px;color:#6a574c}
+      .dy-cnt{font-weight:700;font-size:15px;padding:3px 10px;border-radius:99px;background:#eadfce;white-space:nowrap}
+      .dy-cnt.ok{background:#3f6b4f;color:#fff}
+      .dy-t{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(43,29,22,.1);padding:11px 14px;font:inherit;font-size:15px;line-height:1.45;color:#2b1d16;cursor:pointer;min-height:46px}
+      .dy-t i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #8a7466;font-style:normal;text-align:center;line-height:20px;font-size:15px;color:#fff}
+      .dy-t.on i{background:#3f6b4f;border-color:#3f6b4f}
+      .dy-t em{flex:none;width:46px;font-style:normal;font-weight:700;font-size:13.5px;color:#b04a24;padding-top:1px}
+      .dy-t span{flex:1;min-width:0}
+      .dy-t.on span{color:#6a574c;text-decoration:line-through}
+      .dy-t u{flex:none;text-decoration:none;font-size:12.5px;color:#3f6b4f;padding-top:2px}
+      .dy-note{padding:12px 14px;border-top:1px solid rgba(43,29,22,.1)}
+      .dy-note textarea{width:100%;box-sizing:border-box;min-height:64px;border-radius:10px;border:1.5px solid rgba(43,29,22,.25);background:#fff;color:#2b1d16;font:inherit;font-size:16px;padding:8px 10px}
+      .dy-btns{display:flex;gap:8px;margin-top:8px}
+      .dy-btn{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1.5px solid #2b1d16;background:#fff;color:#2b1d16;font:inherit;font-size:14.5px;font-weight:700;text-decoration:none;cursor:pointer}
+      .dy-btn.line{background:#067a3e;border-color:#067a3e;color:#fff}
+      .dy-h{font-weight:700;font-size:15px;margin:16px 0 8px}
+      .dy-none{padding:16px;text-align:center;border:1px dashed rgba(43,29,22,.3);border-radius:12px;margin-bottom:10px}
+    </style>
+    <div id="cl-daily"></div>
 
     <div class="stats-row" id="stats-row">
     <div class="stat-card">
@@ -3942,7 +3976,7 @@ const TL_COFFEEFEST_BLOCKS = [
     items:[
       {id:"cf_pre1", label:"หมักเลมอนน้ำผึ้งเป็นโหล (ฮันนี่เลมอน/ฮันนี่บี/มัทฉะฮันนี่เลมอน) — หมักให้เข้าเนื้อ"},
       {id:"cf_pre2", label:"สั่งของตามใบจัดซื้อ + เช็กยี่ห้อนมสด (fresh milk)"},
-      {id:"cf_pre3", label:"23 ธ.ค. ติดตั้งบูธ B09 เริ่ม 13:00 + เช็กไฟ 15A ก่อนวันงาน"}
+      {id:"cf_pre3", label:"23 ธ.ค. ติดตั้งบูธ B09 เริ่ม 13:00 + เช็กไฟกับผู้จัด (คู่มือระบุปลั๊ก 5A)"}
     ]},
   { id:"cf_setup", time:"ทุกเช้า ~08:00", title:"เตรียมบูธก่อนเปิด (ให้พร้อม 10:00)",
     items:[
@@ -3980,7 +4014,7 @@ const TL_COFFEEFEST_BLOCKS = [
       {id:"cf_i1", label:"Thailand Coffee Fest · วันที่ 24–27 ธ.ค. 2569 (4 วัน)"},
       {id:"cf_i2", label:"สถานที่: บูธ B09 · QSNCC Hall 5"},
       {id:"cf_i3", label:"เวลาเปิดขาย: 10:00–20:00 น. (10 ชม./วัน)"},
-      {id:"cf_i4", label:"บูธมาตรฐาน 2×2 ม. · ไฟ 15A · โต๊ะบาร์ 1.5 ม."},
+      {id:"cf_i4", label:"บูธมาตรฐาน 2×2 ม. · ปลั๊ก 5A 1 จุดตามคู่มือ · โต๊ะ 1.5 ม. · ตัดไฟ 21:00 ทุกคืน"},
       {id:"cf_i5", label:"เมนูเต็ม 24 รายการ (ดูแท็บเมนู) · เครื่องมือเตรียมงานดูหน้าโฮม"},
       {id:"cf_i6", label:"ทีมงาน: จัดเวรในแท็บทีมงาน (24–27 ธ.ค.)"}
     ]}
@@ -4423,10 +4457,10 @@ let budgetSaveTimer = null;
 // รายการที่ตัดออกถาวรจากฐานข้อมูลหลัก (index-stable — ไม่ทำ id/รูป/สถานะเลื่อน)
 // เมล็ดกาแฟตัวอื่น (เหลือ ศรีนวล 500 กรัม สำหรับชง) + เครื่องบดที่ไม่ใช้ (เหลือ 1 ตัว)
 // เช็คลิสต์ Coffee Fest 24–27 ธ.ค. (แยกจากรายการทั่วไป)
-const CF_SECTIONS = [{"id": "cf_today", "title": "🛠️ วันนี้ 23 ธ.ค. — เซ็ตบูธ 13:00", "items": ["⚡ เช็กไฟกับผู้จัดก่อนเสียบเครื่อง: บูธได้ 15A (~3,300W) แต่เครื่องชง + เครื่องบดรวม 4,700W เกินที่ได้ ต้องขอเพิ่มไฟหรือเปลี่ยนเครื่อง", "ห้ามเสียบเครื่องชงกับปลั๊กพ่วง 1,500W ให้เสียบเต้ารับตรง", "วางโต๊ะบาร์ + เครื่องชงตามผังบูธ", "ต่อน้ำเข้า-น้ำทิ้ง เช็กไม่รั่ว", "เปิดเครื่องชง + เครื่องบดพร้อมกัน ดูว่าไฟไม่ตัด", "ชงจริง 1 ช็อต ตั้งเบอร์บด ชิมรส", "เดินสายไฟพ้นทางเดิน ติดเทปกันสะดุด", "ติดป้ายร้าน + ป้ายเมนู + ป้าย QR", "ทดสอบ POS + โปร 5% + ปริ้นบิล", "ถ่ายรูปบูธส่งไลน์ทีม", "ก่อนกลับ: ปิดไฟ-น้ำ เก็บของมีค่า"]}, {"id": "cf_machine", "title": "เครื่องมือ / ไฟฟ้า", "items": ["เครื่องชง VBM LOLLO 3,250W — 1", "เครื่องบด 1,450W — 1", "เครื่องตีฟองนม 370W — 1", "เครื่องปั่น 1,000W — 1", "ปั๊มน้ำ — 1", "เครื่องชั่งสกัดกาแฟ — 1", "เครื่องชั่งวัตถุดิบ — 1", "POS + เครื่องปริ้นบิล 400W — 1", "แท็บเล็ต + สายชาร์จ — 1 ชุด", "ปลั๊กพ่วง — 2", "สายไฟสำรอง + เทปกันสะดุด — 1 ชุด"]}, {"id": "cf_bar", "title": "อุปกรณ์บาร์", "items": ["ด้ามชง + ตะแกรง — 2", "แทมเปอร์ + แผ่นรอง — 1 ชุด", "ที่เกลี่ยผง (WDT) + ที่เคาะกาก — 1 ชุด", "พิชเชอร์ตีฟองนม — 2", "แก้วช็อต / ถ้วยตวง — 3", "แก้วตวง — 3", "ถ้วยมัทฉะ + แปรงไม้ไผ่ + กระชอน — 1 ชุด", "ถุงกรองชา / ผ้ากรอง — 2", "ช้อนยาว / ช้อนตวง — 4", "ที่ตักน้ำแข็ง + ที่คีบ — 2", "ถังน้ำแข็ง / กระติก — 2", "กาต้มน้ำร้อน — 1", "ถังน้ำ + ถังน้ำทิ้ง — 3", "เอกสารสูตรเมนู — 1", "ชุดไขควง / ประแจ — 1"]}, {"id": "cf_dry", "title": "วัตถุดิบแห้ง (คิดที่ 150 แก้ว/วัน 4 วัน)", "items": ["เมล็ดศรีนวล 500 ก. — 7 ถุง", "เมล็ดแมวเป้า 500 ก. — 7 ถุง", "เมล็ดโคลอมเบีย 250 ก. — 2 ถุง", "เมล็ดวานิลลา วิสกี้ 250 ก. — 2 ถุง", "เมล็ดอเมทิสต์ รัม 250 ก. — 2 ถุง", "เมล็ดเทพสามตา 500 ก. — 1 ถุง", "ชาไทย 500 ก. — 2 ถุง", "ใบชาตราม้า — 400 ก.", "ผงมัทฉะ 100 ก. — 5 ถุง", "ผงมัทฉะพรีเมียม 100 ก. — 1 ถุง", "ผงโกโก้ 500 ก. — 3 ถุง", "ผงโกโก้พรีเมียม — 200 ก.", "ผงนัวร์ — 300 ก.", "ดอกหมื่นลี้ — 50 ก.", "ช็อกชิพ — 200 ก.", "นูเทลล่า — 1 กก.", "น้ำตาลทรายแดง — 200 ก.", "เกลือ + ผงมะนาว — 1 ชุด"]}, {"id": "cf_wet", "title": "นม / ไซรัป / ของสด", "items": ["นมสด (ต่อวัน) — 8 ลิตร", "นมผสม (ต่อวัน) — 2.5 ลิตร", "นมโอ๊ต 1 ลิตร — 2 กล่อง", "อโรม่า — 3 ลิตร", "นมสำหรับฟองท็อป — ตามสูตร", "น้ำผึ้งเลมอนหมัก — 3 ลิตร", "เจลลี่น้ำผึ้งเลมอน — 1.2 กก.", "รังผึ้ง — 55 ชิ้น", "เลมอนสด (สไลซ์) — 80 ชิ้น", "ส้มสด (สไลซ์) — 25 ชิ้น", "น้ำส้มชบา — 3.5 ลิตร", "เพียวเร่ส้ม — 600 มล.", "โซดา — 1.5 ลิตร", "น้ำผึ้ง — 500 มล.", "น้ำเชื่อม — 1 ลิตร", "ไซรัปหอมกลิ่นอาย — 500 มล.", "ไซรัปคาราเมล + ซอสคาราเมล — 2 ขวด", "ซอสช็อกโกแลต — 1 ขวด", "ตัวเลือกความหวาน: น้ำผึ้งป่า / หล่อฮังก้วย / หญ้าหวาน — 1 ชุด", "น้ำแข็ง (ต่อวัน) — 40 กก.", "น้ำดื่มสำหรับชง — ทุกวัน"]}, {"id": "cf_pack", "title": "แก้ว / แพ็กเกจ", "items": ["แก้วเย็น + ฝา — 660 ชุด", "แก้วร้อน + ฝา — 100 ชุด", "หลอด — 700", "ถุงหิ้วเดี่ยว / คู่ — 300", "ที่วางแก้วแบบถือ — 50", "ทิชชู่ — 4 แพ็ค", "ถุงขยะ 28×36 — 2 แพ็ค", "กระดาษปริ้นบิล 80×80 — 4 ม้วน"]}, {"id": "cf_front", "title": "หน้าร้าน / การเงิน", "items": ["ป้ายร้านรังสรรค์ — 1", "ป้ายเมนู 24 รายการ — 1", "ป้าย QR รับเงิน — 1", "ป้าย QR Linktree / ติดตามเพจ — 1", "ป้ายโปร 5% — 1", "เงินทอน — พร้อม", "ผ้าคลุมโต๊ะ — 1"]}, {"id": "cf_clean", "title": "ทำความสะอาด", "items": ["ผ้าเช็ดหัวชง + ผ้าเช็ดบาร์ — 6", "แปรง + ผงล้างเครื่อง — 1 ชุด", "น้ำยาล้างจาน + ฟองน้ำ — 1 ชุด", "ถังขยะ — 1", "ถุงมือ + เจลล้างมือ — 1 ชุด"]}].map(s => ({ ...s, items: s.items.map((label,i) => ({ id: s.id + '_' + i, label })) }));
+const CF_SECTIONS = [{"id": "cf_today", "title": "🛠️ วันนี้ 23 ธ.ค. — เซ็ตบูธ 13:00", "items": ["⚡ เช็กไฟกับผู้จัดก่อนเสียบเครื่อง: คู่มือระบุปลั๊ก 5A จุดเดียว (~1,100W) แต่เครื่องชง + เครื่องบดรวม 4,700W ถ้ายังไม่ได้สั่งไฟเพิ่ม ให้ขอที่ Exhibitor Service หน้า Hall 5 ฝั่ง MRT", "ห้ามเสียบเครื่องชงกับปลั๊กพ่วง 1,500W ให้เสียบเต้ารับตรง", "วางโต๊ะบาร์ + เครื่องชงตามผังบูธ", "ต่อน้ำเข้า-น้ำทิ้ง เช็กไม่รั่ว", "เปิดเครื่องชง + เครื่องบดพร้อมกัน ดูว่าไฟไม่ตัด", "ชงจริง 1 ช็อต ตั้งเบอร์บด ชิมรส", "เดินสายไฟพ้นทางเดิน ติดเทปกันสะดุด", "ติดป้ายร้าน + ป้ายเมนู + ป้าย QR", "ทดสอบ POS + โปร 5% + ปริ้นบิล", "ถ่ายรูปบูธส่งไลน์ทีม", "ก่อนกลับ: ปิดไฟ-น้ำ เก็บของมีค่า", "ถามจุดล้างอุปกรณ์ และจุดทิ้งน้ำ/น้ำแข็ง (ห้ามใช้ห้องน้ำ)", "ห้ามตอกตะปู/ของแหลมกับโครงบูธ ของตกแต่งรวมไม่เกิน 2 กก. ห้ามยื่นออกนอกบูธ"]}, {"id": "cf_machine", "title": "เครื่องมือ / ไฟฟ้า", "items": ["เครื่องชง VBM LOLLO 3,250W — 1", "เครื่องบด 1,450W — 1", "เครื่องตีฟองนม 370W — 1", "เครื่องปั่น 1,000W — 1", "ปั๊มน้ำ — 1", "เครื่องชั่งสกัดกาแฟ — 1", "เครื่องชั่งวัตถุดิบ — 1", "POS + เครื่องปริ้นบิล 400W — 1", "แท็บเล็ต + สายชาร์จ — 1 ชุด", "ปลั๊กพ่วง — 2", "สายไฟสำรอง + เทปกันสะดุด — 1 ชุด"]}, {"id": "cf_bar", "title": "อุปกรณ์บาร์", "items": ["ด้ามชง + ตะแกรง — 2", "แทมเปอร์ + แผ่นรอง — 1 ชุด", "ที่เกลี่ยผง (WDT) + ที่เคาะกาก — 1 ชุด", "พิชเชอร์ตีฟองนม — 2", "แก้วช็อต / ถ้วยตวง — 3", "แก้วตวง — 3", "ถ้วยมัทฉะ + แปรงไม้ไผ่ + กระชอน — 1 ชุด", "ถุงกรองชา / ผ้ากรอง — 2", "ช้อนยาว / ช้อนตวง — 4", "ที่ตักน้ำแข็ง + ที่คีบ — 2", "ถังน้ำแข็ง / กระติก — 2", "กาต้มน้ำร้อน — 1", "ถังน้ำ + ถังน้ำทิ้ง — 3", "เอกสารสูตรเมนู — 1", "ชุดไขควง / ประแจ — 1"]}, {"id": "cf_dry", "title": "วัตถุดิบแห้ง (คิดที่ 150 แก้ว/วัน 4 วัน)", "items": ["เมล็ดศรีนวล 500 ก. — 7 ถุง", "เมล็ดแมวเป้า 500 ก. — 7 ถุง", "เมล็ดโคลอมเบีย 250 ก. — 2 ถุง", "เมล็ดวานิลลา วิสกี้ 250 ก. — 2 ถุง", "เมล็ดอเมทิสต์ รัม 250 ก. — 2 ถุง", "เมล็ดเทพสามตา 500 ก. — 1 ถุง", "ชาไทย 500 ก. — 2 ถุง", "ใบชาตราม้า — 400 ก.", "ผงมัทฉะ 100 ก. — 5 ถุง", "ผงมัทฉะพรีเมียม 100 ก. — 1 ถุง", "ผงโกโก้ 500 ก. — 3 ถุง", "ผงโกโก้พรีเมียม — 200 ก.", "ผงนัวร์ — 300 ก.", "ดอกหมื่นลี้ — 50 ก.", "ช็อกชิพ — 200 ก.", "นูเทลล่า — 1 กก.", "น้ำตาลทรายแดง — 200 ก.", "เกลือ + ผงมะนาว — 1 ชุด"]}, {"id": "cf_wet", "title": "นม / ไซรัป / ของสด", "items": ["นมสด (ต่อวัน) — 8 ลิตร", "นมผสม (ต่อวัน) — 2.5 ลิตร", "นมโอ๊ต 1 ลิตร — 2 กล่อง", "อโรม่า — 3 ลิตร", "นมสำหรับฟองท็อป — ตามสูตร", "น้ำผึ้งเลมอนหมัก — 3 ลิตร", "เจลลี่น้ำผึ้งเลมอน — 1.2 กก.", "รังผึ้ง — 55 ชิ้น", "เลมอนสด (สไลซ์) — 80 ชิ้น", "ส้มสด (สไลซ์) — 25 ชิ้น", "น้ำส้มชบา — 3.5 ลิตร", "เพียวเร่ส้ม — 600 มล.", "โซดา — 1.5 ลิตร", "น้ำผึ้ง — 500 มล.", "น้ำเชื่อม — 1 ลิตร", "ไซรัปหอมกลิ่นอาย — 500 มล.", "ไซรัปคาราเมล + ซอสคาราเมล — 2 ขวด", "ซอสช็อกโกแลต — 1 ขวด", "ตัวเลือกความหวาน: น้ำผึ้งป่า / หล่อฮังก้วย / หญ้าหวาน — 1 ชุด", "น้ำแข็ง (ต่อวัน) — 40 กก.", "น้ำดื่มสำหรับชง — ทุกวัน"]}, {"id": "cf_pack", "title": "แก้ว / แพ็กเกจ", "items": ["แก้วเย็น + ฝา — 660 ชุด", "แก้วร้อน + ฝา — 100 ชุด", "หลอด — 700", "ถุงหิ้วเดี่ยว / คู่ — 300", "ที่วางแก้วแบบถือ — 50", "ทิชชู่ — 4 แพ็ค", "ถุงขยะ 28×36 — 2 แพ็ค", "กระดาษปริ้นบิล 80×80 — 4 ม้วน"]}, {"id": "cf_front", "title": "หน้าร้าน / การเงิน", "items": ["ป้ายร้านรังสรรค์ — 1", "ป้ายเมนู 24 รายการ — 1", "ป้าย QR รับเงิน — 1", "ป้าย QR Linktree / ติดตามเพจ — 1", "ป้ายโปร 5% — 1", "เงินทอน — พร้อม", "ผ้าคลุมโต๊ะ — 1"]}, {"id": "cf_clean", "title": "ทำความสะอาด", "items": ["ผ้าเช็ดหัวชง + ผ้าเช็ดบาร์ — 6", "แปรง + ผงล้างเครื่อง — 1 ชุด", "น้ำยาล้างจาน + ฟองน้ำ — 1 ชุด", "ถังขยะ — 1", "ถุงมือ + เจลล้างมือ — 1 ชุด"]}].map(s => ({ ...s, items: s.items.map((label,i) => ({ id: s.id + '_' + i, label })) }));
 BASE_DATA.unshift(...CF_SECTIONS);
 let clView = "cf";  // cf = Coffee Fest, gen = รายการทั่วไป
-const inClView = sec => sec.custom || (sec.id.indexOf("cf_") === 0) === (clView === "cf");
+const inClView = sec => sec.custom || (sec.id.indexOf("cf_") === 0) === (clView !== "gen");
 const CL_REMOVED_SEED = [
   "cat_material_18","cat_material_19","cat_material_23","cat_material_24",
   "cat_material_25","cat_material_26","cat_material_27","cat_material_28",
@@ -4730,6 +4764,155 @@ function wireSectionsDelegation(){
   });
 }
 
+
+// ===== งานรายวันของแต่ละคน (Coffee Fest + คั่วเข้ม) — คน/เวลา/หน้าที่ ดึงจากแท็บทีมงาน =====
+const DY_PREFIX = "rangsan-cf-daily-v1_";
+const DY_DAYS = [23,24,25,26,27];
+const DY_WD = {23:"พุธ",24:"พฤหัส",25:"ศุกร์",26:"เสาร์",27:"อาทิตย์"};
+const DY_TASKS = {
+  in:[["09:00","ถึงบูธ พร้อมทำงาน"]],
+  bar:[["09:05","เปิดเครื่องชง เช็กไฟ น้ำ และแรงดัน"],["09:30","ตั้งเบอร์บด ชิมช็อต (18.5 กรัม ได้ 50 มล.)"],["ทั้งวัน","เช็ดก้าน ล้างหัวชง เช็กรสเป็นระยะ"],["20:00","ล้างหัวชงและเครื่องบด"],["20:20","ปิดเครื่อง ถอดปลั๊ก (ผู้จัดตัดไฟ 21:00)"]],
+  cash:[["09:15","เปิด POS เช็กเงินทอน ลองปริ้นบิล"],["09:30","ตั้งป้ายเมนูและป้าย QR รับเงิน"],["ทั้งวัน","ทวนออเดอร์และความหวาน เช็กสลิปโอนทุกบิล"],["20:00","นับเงินสด + ยอดโอน ส่งยอดให้คนสรุป"]],
+  mix:[["09:15","เตรียมชา มัทฉะ โกโก้ นม ไซรัป"],["09:40","เตรียมเลมอน ส้ม รังผึ้ง เจลลี่"],["ทั้งวัน","ทำตามสูตร แจ้งก่อนของหมด"],["20:00","เก็บนมและของสดเข้าที่เย็น (ตัดไฟ 21:00)"],["20:15","ล้างอุปกรณ์ที่จุดของผู้จัด ห้ามล้างในห้องน้ำ"]],
+  help:[["09:10","ขนของเข้าบูธให้เสร็จก่อน 10:00"],["09:30","เติมน้ำแข็ง น้ำ แก้ว ฝา หลอด"],["ทั้งวัน","จัดคิว ส่งแก้ว เติมของ ไม่ให้ของขวางทางเดิน"],["20:00","นับของที่เหลือ แจ้งของที่ต้องเติมพรุ่งนี้"],["20:20","ทิ้งขยะ ทิ้งน้ำ/น้ำแข็งที่จุดของผู้จัด"]],
+  content:[["10:00","ถ่ายบูธตอนเปิด ส่งไลน์ทีม"],["ทั้งวัน","ถ่ายเครื่องดื่ม บรรยากาศ และลูกค้า (ขออนุญาตก่อน)"],["20:00","ส่งรูป/คลิปของวันนี้เข้าไลน์"]],
+  follow:[["ทั้งวัน","ชวนลูกค้าสแกน QR ติดตามเพจ"]],
+  leads:[["ทั้งวัน","เก็บชื่อและเบอร์ลูกค้าที่สนใจ"]],
+  sum:[["20:10","สรุปยอดขายวันนี้ (แก้ว / เงินสด / โอน) ส่งไลน์"]],
+  setup:[["13:00","ถึงบูธ B09 พร้อมของ"],["13:15","เช็กไฟกับผู้จัดก่อนเสียบเครื่อง"],["บ่าย","จัดโต๊ะ เครื่อง ป้าย ตามผังบูธ"],["ก่อนกลับ","ถ่ายรูปบูธส่งไลน์ เก็บของมีค่ากลับ"]],
+  end27:[["20:00","แพ็กของในส่วนของตัวเองลงลัง"],["20:45","ถอดปลั๊กทุกจุดก่อนตัดไฟ 21:00"],["21:00","ช่วยขนของขึ้นรถ"],["24:00","ทำความสะอาด คืนพื้นที่ (ต้องเสร็จก่อนเวลานี้)"]],
+  kk:[["06:00","ถึงร้าน เปิดร้าน เตรียมบาร์"],["ทั้งวัน","ขายตามปกติ เติมของ"],["14:30","ปิดยอด นับเงินสด + โอน"],["15:00","ทำความสะอาด เก็บร้าน แจ้งของที่ต้องเติม"]],
+  kkend:[["15:00","ปิดร้าน นับของทั้งหมดก่อนขน"],["15:00","เก็บของคั่วเข้มขึ้นรถให้ครบ"],["ก่อนกลับ","ขนของกลับถึงที่เก็บ ถ่ายรูปส่งไลน์"]],
+  out:[["ก่อนกลับ","ส่งต่องานที่ค้างให้คนในบูธ"]]
+};
+function dyTasks(s, day){
+  const r = s.role || "", g = [];
+  if(s.eventId === "ev_khuakhem"){ g.push("kk"); if(/เก็บของ/.test(r)) g.push("kkend"); }
+  else if(day === 23) g.push("setup");
+  else {
+    g.push("in");
+    if(/สกัด|บาริสต้า/.test(r)) g.push("bar");
+    if(/แคชเชียร์|ออเดอร์/.test(r)) g.push("cash");
+    if(/ผสม/.test(r)) g.push("mix");
+    if(/ช่วย/.test(r)) g.push("help");
+    if(/คอนเทนต์/.test(r)) g.push("content");
+    if(/ติดตาม/.test(r)) g.push("follow");
+    if(/รายชื่อ/.test(r)) g.push("leads");
+    if(/สรุปยอด/.test(r)) g.push("sum");
+    if(g.length === 1) g.push("help");
+    if(day === 27) g.push("end27");
+    g.push("out");
+  }
+  const m = /-\s*(\d\d):(\d\d)/.exec(s.time || ""), end = m ? (+m[1])*60 + (+m[2]) : 1440;
+  const rank = t => /^\d/.test(t) ? (+t.slice(0,2))*60 + (+t.slice(3)) : (t === "ก่อนกลับ" ? 2000 : 780);
+  const list = [];
+  g.forEach(k => DY_TASKS[k].forEach((t,i) => list.push({ id:k + i, t:t[0], label:t[1], k })));
+  // คนที่กลับก่อน ไม่ต้องทำงานปิดบูธ (วันเก็บบูธไม่ตัด)
+  return list.filter(x => x.k === "end27" || !/^\d/.test(x.t) || rank(x.t) <= end).sort((a,b) => rank(a.t) - rank(b.t));
+}
+let dyDay = null, dyWho = "", dyDocs = {}, dyPend = {}, dyBusy = {}, dyTimer = null, dyVer = 0, dyOpen = {};
+try{ dyWho = localStorage.getItem("rangsan-daily-who") || ""; }catch(e){}
+const dyKey = (day, s) => day + "_" + (s.eventId === "ev_khuakhem" ? "kk" : "cf") + "_" + s.name;
+function dyPeople(day){
+  const seen = {};
+  return staff.filter(s => (s.eventId === "ev_coffeefest" || s.eventId === "ev_khuakhem") && s.name && s.status !== "unavailable" && parseInt(s.date) === day)
+    .filter(s => { const k = dyKey(day, s); if(seen[k]) return false; seen[k] = 1; return true; });
+}
+const dyDoc = k => dyDocs[k] || (dyDocs[k] = { done:{}, note:"" });
+function dyReport(day, s, full){
+  const d = dyDoc(dyKey(day, s)), ts = dyTasks(s, day), left = ts.filter(t => !d.done[t.id]);
+  const L = [(full ? "" : "📋 รายงานงาน " + day + " ธ.ค.\n") + "👤 " + s.name + " · " + (s.eventId === "ev_khuakhem" ? "คั่วเข้ม" : "Coffee Fest B09"), "เสร็จ " + (ts.length - left.length) + "/" + ts.length + (left.length ? "" : " ครบ ✅")];
+  if(full){ if(left.length && left.length < ts.length) L.push("ค้าง: " + left.map(t => t.label).join(", ")); }
+  else ts.forEach(t => L.push((d.done[t.id] ? "✅ " : "⬜ ") + t.t + " " + t.label));
+  if(d.note && d.note.trim()) L.push("📝 " + d.note.trim());
+  return L.join("\n");
+}
+const dyAll = day => "📋 รายงานรวม " + day + " ธ.ค.\n\n" + dyPeople(day).map(s => dyReport(day, s, true)).join("\n\n");
+function dyCopy(text, btn){
+  const old = btn.textContent, ok = () => { btn.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { btn.textContent = old; }, 1600); };
+  const fb = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); let y = false; try{ y = document.execCommand("copy"); }catch(e){} ta.remove(); if(y) ok(); else btn.textContent = "คัดลอกไม่ได้ ใช้ปุ่มไลน์"; };
+  try{ navigator.clipboard.writeText(text).then(ok, fb); }catch(e){ fb(); }
+}
+function renderDaily(){
+  const box = document.getElementById("cl-daily"); if(!box) return;
+  const ae = document.activeElement; if(ae && box.contains(ae) && ae.tagName === "TEXTAREA") return;
+  const all = [...new Set(DY_DAYS.flatMap(d => dyPeople(d).map(s => s.name)))].sort((a,b) => a.localeCompare(b, "th"));
+  if(dyWho && !all.includes(dyWho) && all.length) dyWho = "";
+  const ppl = dyPeople(dyDay), show = dyWho ? ppl.filter(s => s.name === dyWho) : ppl;
+  const card = s => {
+    const k = dyKey(dyDay, s), d = dyDoc(k), ts = dyTasks(s, dyDay), n = ts.filter(t => d.done[t.id]).length;
+    return '<details class="dy-card" data-dyk="' + escapeHtml(k) + '"' + (dyWho || dyOpen[k] ? " open" : "") + '><summary><div class="dy-nm">' + escapeHtml(s.name) + '<small>' + escapeHtml([s.time, s.role].filter(Boolean).join(" · ")) + '</small></div><span class="dy-cnt' + (n === ts.length ? " ok" : "") + '">' + n + '/' + ts.length + '</span></summary>'
+      + ts.map(t => '<button type="button" class="dy-t' + (d.done[t.id] ? " on" : "") + '" aria-pressed="' + !!d.done[t.id] + '" data-dyt="' + t.id + '"><i>' + (d.done[t.id] ? "✓" : "") + '</i><em>' + t.t + '</em><span>' + escapeHtml(t.label) + '</span><u>' + escapeHtml(d.done[t.id] || "") + '</u></button>').join("")
+      + '<div class="dy-note"><textarea aria-label="หมายเหตุ" placeholder="หมายเหตุ เช่น ยอดขาย ของหมด ปัญหาที่เจอ">' + escapeHtml(d.note || "") + '</textarea><div class="dy-btns"><a class="dy-btn line" data-dyline target="_blank" rel="noopener" href="#">ส่งรายงานเข้าไลน์</a><button type="button" class="dy-btn" data-dycopy>คัดลอก</button></div></div></details>';
+  };
+  const grp = (ev, ttl) => { const x = show.filter(s => s.eventId === ev); return x.length ? '<div class="dy-h">' + ttl + '</div>' + x.map(card).join("") : ""; };
+  box.innerHTML = '<div class="dy-row">' + DY_DAYS.map(d => '<button type="button" class="dy-day' + (d === dyDay ? " on" : "") + '" aria-pressed="' + (d === dyDay) + '" data-dyday="' + d + '"><b>' + d + '</b>' + DY_WD[d] + '</button>').join("") + '</div>'
+    + '<label class="dy-who">ดูงานของใคร<select id="dy-who"><option value="">ทุกคน</option>' + all.map(n => '<option' + (n === dyWho ? " selected" : "") + '>' + escapeHtml(n) + '</option>').join("") + '</select></label>'
+    + (show.length ? grp("ev_coffeefest", "☕ Coffee Fest B09") + grp("ev_khuakhem", "🏪 คั่วเข้ม") : '<div class="dy-none">' + (dyWho ? escapeHtml(dyWho) + " ไม่มีเวรวันที่ " + dyDay + " ธ.ค." : "ยังไม่มีรายชื่อวันนี้") + '</div>')
+    + (!dyWho && ppl.length ? '<div class="dy-btns"><a class="dy-btn line" data-dyallline target="_blank" rel="noopener" href="#">ส่งสรุปทุกคนเข้าไลน์</a><button type="button" class="dy-btn" data-dyallcopy>คัดลอกสรุป</button></div>' : "");
+}
+function dySave(k, fn){ fn(dyDoc(k)); (dyPend[k] = dyPend[k] || []).push(fn); dyVer++; clearTimeout(dyTimer); dyTimer = setTimeout(dyPushAll, 500); }
+function dyPushAll(){ Object.keys(dyPend).forEach(dyPush); }
+async function dyPush(k){
+  if(dyBusy[k] || !dyPend[k]) return;
+  dyBusy[k] = true;
+  try{
+    let base = null;
+    try{ const r = await window.storage.get(DY_PREFIX + k, true); base = r && r.value ? JSON.parse(r.value) : null; }catch(e){ if(!(e && e.notFound)) base = JSON.parse(JSON.stringify(dyDoc(k))); }
+    base = Object.assign({ done:{}, note:"" }, base || {});
+    const fns = dyPend[k]; delete dyPend[k];
+    fns.forEach(f => f(base)); dyDocs[k] = base;
+    if(!(await setStorageWithRetry(DY_PREFIX + k, JSON.stringify(base), "งานรายวัน"))) dyPend[k] = fns.concat(dyPend[k] || []);
+  } finally { dyBusy[k] = false; }
+  if(dyPend[k]) { clearTimeout(dyTimer); dyTimer = setTimeout(dyPushAll, 3000); }
+}
+async function pullDaily(){
+  if(clView !== "day" || document.hidden || dyDay === null) return;
+  const day = dyDay, ver = dyVer; let ch = false;
+  await Promise.all(dyPeople(day).map(async s => {
+    const k = dyKey(day, s);
+    try{
+      const r = await window.storage.get(DY_PREFIX + k, true);
+      if(ver !== dyVer || dyPend[k] || dyBusy[k] || !r || !r.value) return;
+      if(r.value !== JSON.stringify(dyDoc(k))){ dyDocs[k] = Object.assign({ done:{}, note:"" }, JSON.parse(r.value)); ch = true; }
+    }catch(e){}
+  }));
+  if(ch) renderDaily();
+}
+let dyWired = false;
+function openDaily(){
+  if(dyDay === null){ const n = new Date(); dyDay = n.getMonth() === 11 && DY_DAYS.includes(n.getDate()) ? n.getDate() : 24; }
+  if(!dyWired){
+    dyWired = true;
+    const box = document.getElementById("cl-daily");
+    const person = el => { const k = el.closest(".dy-card").dataset.dyk; return { k, s:dyPeople(dyDay).find(s => dyKey(dyDay, s) === k) }; };
+    const lineUrl = t => "https://line.me/R/share?text=" + encodeURIComponent(t);
+    box.addEventListener("click", e => {
+      let t;
+      if((t = e.target.closest("[data-dyday]"))){ dyDay = +t.dataset.dyday; renderDaily(); pullDaily(); return; }
+      if((t = e.target.closest("[data-dyt]"))){
+        const { k } = person(t), id = t.dataset.dyt, on = !dyDoc(k).done[id], n = new Date();
+        const at = String(n.getHours()).padStart(2,"0") + ":" + String(n.getMinutes()).padStart(2,"0");
+        dyOpen[k] = true;
+        dySave(k, d => { if(on) d.done[id] = at; else delete d.done[id]; });
+        t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); t.querySelector("i").textContent = on ? "✓" : ""; t.querySelector("u").textContent = on ? at : "";
+        const c = t.closest(".dy-card"), a = c.querySelectorAll(".dy-t").length, b = c.querySelectorAll(".dy-t.on").length, q = c.querySelector(".dy-cnt");
+        q.textContent = b + "/" + a; q.classList.toggle("ok", a === b); return;
+      }
+      if((t = e.target.closest("[data-dyline]"))){ t.href = lineUrl(dyReport(dyDay, person(t).s)); return; }
+      if((t = e.target.closest("[data-dycopy]"))){ dyCopy(dyReport(dyDay, person(t).s), t); return; }
+      if((t = e.target.closest("[data-dyallline]"))){ t.href = lineUrl(dyAll(dyDay)); return; }
+      if((t = e.target.closest("[data-dyallcopy]"))){ dyCopy(dyAll(dyDay), t); }
+    });
+    box.addEventListener("toggle", e => { if(e.target.dataset && e.target.dataset.dyk) dyOpen[e.target.dataset.dyk] = e.target.open; }, true);
+    box.addEventListener("input", e => { if(e.target.tagName === "TEXTAREA"){ const k = e.target.closest(".dy-card").dataset.dyk, v = e.target.value; dySave(k, d => { d.note = v; }); } });
+    box.addEventListener("change", e => { if(e.target.id === "dy-who"){ dyWho = e.target.value; try{ localStorage.setItem("rangsan-daily-who", dyWho); }catch(x){} renderDaily(); } });
+    setInterval(pullDaily, 12000);
+    document.addEventListener("visibilitychange", pullDaily);
+  }
+  renderDaily(); pullDaily();
+}
+
 function updateProgress(){
   const secs = buildSections().filter(inClView);
   let gi=0, gc=0, sectionsDone=0;
@@ -4755,9 +4938,11 @@ function renderSections(){
   const allSections = buildSections().filter(inClView);
   const vb = document.getElementById("cl-view");
   if(vb){
-    vb.innerHTML = [["cf","☕ Coffee Fest"],["gen","📦 รายการทั่วไป"]].map(v => '<button class="cl-vbtn' + (clView === v[0] ? ' on' : '') + '" aria-pressed="' + (clView === v[0]) + '" data-clview="' + v[0] + '">' + v[1] + '</button>').join("");
+    vb.innerHTML = [["cf","☕ ของ Coffee Fest"],["day","📋 งานรายวัน"],["gen","📦 ทั่วไป"]].map(v => '<button class="cl-vbtn' + (clView === v[0] ? ' on' : '') + '" aria-pressed="' + (clView === v[0]) + '" data-clview="' + v[0] + '">' + v[1] + '</button>').join("");
     vb.querySelectorAll("[data-clview]").forEach(b => b.onclick = () => { clView = b.dataset.clview; renderSections(); });
   }
+  document.getElementById("panel-checklist").classList.toggle("cl-daymode", clView === "day");
+  if(clView === "day") openDaily();
   renderClArchive();
   const sections = allSections;
   const container = document.getElementById("sections");
@@ -7023,7 +7208,8 @@ async function loadAll(){
     if(it.id === "kk_r1" && it.label === "⚠️ รอระบุ: เวลาและสถานที่"){ it.label = "เวลา 06:00–15:00 น. · ⚠️ รอระบุสถานที่"; tlChanged = true; }
   }));
   ((tlDataAll["tl_coffeefest"] || {}).customBlocks || []).forEach(b => (b.items || []).forEach(it => {
-    if(it.id === "cf_pre3" && it.label === "23 ธ.ค. ติดตั้งบูธ B09 (08:00–23:00) + เช็กไฟ 15A ก่อนวันงาน"){ it.label = "23 ธ.ค. ติดตั้งบูธ B09 เริ่ม 13:00 + เช็กไฟ 15A ก่อนวันงาน"; tlChanged = true; }
+    if(it.id === "cf_pre3" && /เช็กไฟ 15A/.test(it.label)){ it.label = "23 ธ.ค. ติดตั้งบูธ B09 เริ่ม 13:00 + เช็กไฟกับผู้จัด (คู่มือระบุปลั๊ก 5A)"; tlChanged = true; }
+    if(it.id === "cf_i4" && /ไฟ 15A/.test(it.label)){ it.label = "บูธมาตรฐาน 2×2 ม. · ปลั๊ก 5A 1 จุดตามคู่มือ · โต๊ะ 1.5 ม. · ตัดไฟ 21:00 ทุกคืน"; tlChanged = true; }
   }));
   let kkTlSeeded = false;
   try{ const rkt = await window.storage.get(TL_KHUAKHEM_SEED_KEY, true); kkTlSeeded = !!(rkt && rkt.value === "done"); }catch(e){}
@@ -7377,6 +7563,7 @@ function renderAll(){
   try{ renderTodos(); wireTodoForm(); }catch(e){}
   try{ updateSyncTime(); }catch(e){}
   try{ startChecklistSync(); }catch(e){}
+  if(location.hash === "#daily" && !window._dyHash){ window._dyHash = true; clView = "day"; const tb = document.querySelector('[data-tab="checklist"]'); if(tb) tb.click(); renderSections(); }
 }
 function loadAllSafe(){
   return loadAll().catch(e=>console.warn("loadAll failed, rendering from local:",e))
