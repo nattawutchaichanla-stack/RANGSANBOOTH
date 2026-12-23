@@ -4854,7 +4854,14 @@ function dyReport(day, s, full){
   if(d.note && d.note.trim()) L.push("📝 " + d.note.trim());
   return L.join("\n");
 }
-const dyAll = day => "📋 รายงานรวม " + day + " ธ.ค.\n\n" + dyPeople(day).map(s => dyReport(day, s, true)).join("\n\n");
+// เรื่องด่วนที่มอบหมายเฉพาะคน ขึ้นบนสุดของรายงานรวม
+function dyUrgent(day){
+  return dyPeople(day).filter(s => s.eventId === "ev_coffeefest" && DY_ASSIGN[day] && DY_ASSIGN[day][s.name]).map(s => {
+    const d = dyDoc(dyKey(day, s)); return { name:s.name, items:DY_ASSIGN[day][s.name].map(x => ({ label:x.label, at:d.done[x.id] || "" })) };
+  });
+}
+const dyUrgentText = day => dyUrgent(day).map(u => "🚨 เรื่องด่วน · ผู้รับผิดชอบ: " + u.name + "\n" + u.items.map(x => (x.at ? "✅ " : "⬜ ") + x.label + (x.at ? " (" + x.at + ")" : "")).join("\n") + "\n\n").join("");
+const dyAll = day => "📋 รายงานรวม " + day + " ธ.ค.\n\n" + dyUrgentText(day) + dyPeople(day).map(s => dyReport(day, s, true)).join("\n\n");
 function dyCopy(text, btn){
   const old = btn.textContent, ok = () => { btn.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { btn.textContent = old; }, 1600); };
   const fb = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); let y = false; try{ y = document.execCommand("copy"); }catch(e){} ta.remove(); if(y) ok(); else btn.textContent = "คัดลอกไม่ได้ ใช้ปุ่มไลน์"; };
@@ -5019,7 +5026,14 @@ async function dyDraw(day, ppl, all){
   text(day + " ธ.ค. 2569 · " + (all ? "RANGSAN" : (s0.eventId === "ev_khuakhem" ? "คั่วเข้ม" : "Coffee Fest B09") + (s0.role ? " · " + s0.role : "")), P, 32, "#f0dfd0");
   y += 24; const hh = y; ops[head] = c => { c.fillStyle = "#2b1d16"; c.fillRect(0, 0, W, hh); }; y += 30;
   const miss = [];
+  const tick = (on, yy) => ops.push(c => { c.lineWidth = 4; if(on){ c.fillStyle = "#3f6b4f"; c.fillRect(P, yy + 6, 36, 36); c.strokeStyle = "#fff"; c.beginPath(); c.moveTo(P + 8, yy + 25); c.lineTo(P + 16, yy + 33); c.lineTo(P + 29, yy + 15); c.stroke(); } else { c.strokeStyle = "#8a7466"; c.strokeRect(P + 2, yy + 8, 32, 32); } });
   if(all){
+    dyUrgent(day).forEach(u => {
+      const y0 = y - 30, at = ops.length; ops.push(null); y += 4;
+      text("เรื่องด่วน · ผู้รับผิดชอบ " + u.name, P, 36, "#8c2f12", { b:1 }); y += 4;
+      u.items.forEach(x => { const yy = y; tick(x.at, yy); if(x.at) right(x.at, yy + 36, 28, "#3f6b4f"); text(x.label, P + 56, 31, "#2b1d16", { w:W - 2*P - 56 - 110 }); y += 6; });
+      y += 18; const y1 = y; ops[at] = c => { c.fillStyle = "#fde3d3"; c.fillRect(0, y0, W, y1 - y0); }; y += 24;
+    });
     ppl.forEach((s,i) => {
       const d = dyDoc(dyKey(day, s)), ts = dyTasks(s, day), left = ts.filter(t => !d.done[t.id]), n = ts.length - left.length;
       right(n + "/" + ts.length, y + 42, 38, left.length ? "#b04a24" : "#3f6b4f");
@@ -5032,7 +5046,7 @@ async function dyDraw(day, ppl, all){
     const d = dyDoc(dyKey(day, s0)), ts = dyTasks(s0, day), n = ts.filter(t => d.done[t.id]).length;
     text("เสร็จ " + n + " จาก " + ts.length + " งาน", P, 40, n === ts.length ? "#3f6b4f" : "#b04a24", { b:1 }); y += 6;
     ts.forEach(t => { const on = d.done[t.id], yy = y;
-      ops.push(c => { c.lineWidth = 4; if(on){ c.fillStyle = "#3f6b4f"; c.fillRect(P, yy + 6, 36, 36); c.strokeStyle = "#fff"; c.beginPath(); c.moveTo(P + 8, yy + 25); c.lineTo(P + 16, yy + 33); c.lineTo(P + 29, yy + 15); c.stroke(); } else { c.strokeStyle = "#8a7466"; c.strokeRect(P + 2, yy + 8, 32, 32); } });
+      tick(on, yy);
       if(on) right(on, yy + 36, 28, "#3f6b4f");
       text(t.label, P + 56, 32, on ? "#2b1d16" : "#b04a24", { w:W - 2*P - 56 - 110 }); y += 8; });
     if(d.note && d.note.trim()){ rule(); text("หมายเหตุ", P, 32, "#2b1d16", { b:1 }); text(d.note.trim(), P, 32, "#2b1d16"); }
