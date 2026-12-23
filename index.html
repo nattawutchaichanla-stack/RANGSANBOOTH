@@ -2255,7 +2255,17 @@
   </div>
 
   <div id="panel-checklist" style="display:none;">
-    <div class="sub">เช็คลิสต์อุปกรณ์ &amp; แผนงานวันจริง — งานในห้าง/อาคาร (มีปลั๊กไฟพร้อม)</div>
+    <div class="sub">เช็คลิสต์อุปกรณ์ &amp; แผนงานวันจริง</div>
+    <style>
+      .cl-view{display:flex;gap:8px;margin:10px 0 14px}
+      .cl-vbtn{flex:1;min-height:46px;border-radius:12px;border:1.5px solid rgba(43,29,22,.2);background:#fbf8f0;color:#2b1d16;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+      .cl-vbtn.on{background:#2b1d16;border-color:#2b1d16;color:#fff}
+      @media(max-width:560px){#sections .cl-head,#sections .cl-row{grid-template-columns:22px 1fr 104px 26px 40px !important}#sections .cl-qty-input{padding-left:4px;padding-right:4px;font-family:inherit !important}}
+      @media(max-width:380px){#sections .cl-head,#sections .cl-row{grid-template-columns:20px 1fr 96px 24px 36px !important}}
+      @media(min-width:561px){#sections .cl-head,#sections .cl-row{grid-template-columns:26px 44px 1fr 104px 42px 52px !important}#sections .cl-qty-input{padding-left:4px;padding-right:4px;font-family:inherit !important}}
+      #sections .cl-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+    </style>
+    <div id="cl-view" class="cl-view"></div>
 
     <div class="stats-row" id="stats-row">
     <div class="stat-card">
@@ -4412,6 +4422,11 @@ let budgetSaveTimer = null;
 
 // รายการที่ตัดออกถาวรจากฐานข้อมูลหลัก (index-stable — ไม่ทำ id/รูป/สถานะเลื่อน)
 // เมล็ดกาแฟตัวอื่น (เหลือ ศรีนวล 500 กรัม สำหรับชง) + เครื่องบดที่ไม่ใช้ (เหลือ 1 ตัว)
+// เช็คลิสต์ Coffee Fest 24–27 ธ.ค. (แยกจากรายการทั่วไป)
+const CF_SECTIONS = [{"id": "cf_today", "title": "🛠️ วันนี้ 23 ธ.ค. — เซ็ตบูธ 13:00", "items": ["⚡ เช็กไฟกับผู้จัดก่อนเสียบเครื่อง: บูธได้ 15A (~3,300W) แต่เครื่องชง + เครื่องบดรวม 4,700W เกินที่ได้ ต้องขอเพิ่มไฟหรือเปลี่ยนเครื่อง", "ห้ามเสียบเครื่องชงกับปลั๊กพ่วง 1,500W ให้เสียบเต้ารับตรง", "วางโต๊ะบาร์ + เครื่องชงตามผังบูธ", "ต่อน้ำเข้า-น้ำทิ้ง เช็กไม่รั่ว", "เปิดเครื่องชง + เครื่องบดพร้อมกัน ดูว่าไฟไม่ตัด", "ชงจริง 1 ช็อต ตั้งเบอร์บด ชิมรส", "เดินสายไฟพ้นทางเดิน ติดเทปกันสะดุด", "ติดป้ายร้าน + ป้ายเมนู + ป้าย QR", "ทดสอบ POS + โปร 5% + ปริ้นบิล", "ถ่ายรูปบูธส่งไลน์ทีม", "ก่อนกลับ: ปิดไฟ-น้ำ เก็บของมีค่า"]}, {"id": "cf_machine", "title": "เครื่องมือ / ไฟฟ้า", "items": ["เครื่องชง VBM LOLLO 3,250W — 1", "เครื่องบด 1,450W — 1", "เครื่องตีฟองนม 370W — 1", "เครื่องปั่น 1,000W — 1", "ปั๊มน้ำ — 1", "เครื่องชั่งสกัดกาแฟ — 1", "เครื่องชั่งวัตถุดิบ — 1", "POS + เครื่องปริ้นบิล 400W — 1", "แท็บเล็ต + สายชาร์จ — 1 ชุด", "ปลั๊กพ่วง — 2", "สายไฟสำรอง + เทปกันสะดุด — 1 ชุด"]}, {"id": "cf_bar", "title": "อุปกรณ์บาร์", "items": ["ด้ามชง + ตะแกรง — 2", "แทมเปอร์ + แผ่นรอง — 1 ชุด", "ที่เกลี่ยผง (WDT) + ที่เคาะกาก — 1 ชุด", "พิชเชอร์ตีฟองนม — 2", "แก้วช็อต / ถ้วยตวง — 3", "แก้วตวง — 3", "ถ้วยมัทฉะ + แปรงไม้ไผ่ + กระชอน — 1 ชุด", "ถุงกรองชา / ผ้ากรอง — 2", "ช้อนยาว / ช้อนตวง — 4", "ที่ตักน้ำแข็ง + ที่คีบ — 2", "ถังน้ำแข็ง / กระติก — 2", "กาต้มน้ำร้อน — 1", "ถังน้ำ + ถังน้ำทิ้ง — 3", "เอกสารสูตรเมนู — 1", "ชุดไขควง / ประแจ — 1"]}, {"id": "cf_dry", "title": "วัตถุดิบแห้ง (คิดที่ 150 แก้ว/วัน 4 วัน)", "items": ["เมล็ดศรีนวล 500 ก. — 7 ถุง", "เมล็ดแมวเป้า 500 ก. — 7 ถุง", "เมล็ดโคลอมเบีย 250 ก. — 2 ถุง", "เมล็ดวานิลลา วิสกี้ 250 ก. — 2 ถุง", "เมล็ดอเมทิสต์ รัม 250 ก. — 2 ถุง", "เมล็ดเทพสามตา 500 ก. — 1 ถุง", "ชาไทย 500 ก. — 2 ถุง", "ใบชาตราม้า — 400 ก.", "ผงมัทฉะ 100 ก. — 5 ถุง", "ผงมัทฉะพรีเมียม 100 ก. — 1 ถุง", "ผงโกโก้ 500 ก. — 3 ถุง", "ผงโกโก้พรีเมียม — 200 ก.", "ผงนัวร์ — 300 ก.", "ดอกหมื่นลี้ — 50 ก.", "ช็อกชิพ — 200 ก.", "นูเทลล่า — 1 กก.", "น้ำตาลทรายแดง — 200 ก.", "เกลือ + ผงมะนาว — 1 ชุด"]}, {"id": "cf_wet", "title": "นม / ไซรัป / ของสด", "items": ["นมสด (ต่อวัน) — 8 ลิตร", "นมผสม (ต่อวัน) — 2.5 ลิตร", "นมโอ๊ต 1 ลิตร — 2 กล่อง", "อโรม่า — 3 ลิตร", "นมสำหรับฟองท็อป — ตามสูตร", "น้ำผึ้งเลมอนหมัก — 3 ลิตร", "เจลลี่น้ำผึ้งเลมอน — 1.2 กก.", "รังผึ้ง — 55 ชิ้น", "เลมอนสด (สไลซ์) — 80 ชิ้น", "ส้มสด (สไลซ์) — 25 ชิ้น", "น้ำส้มชบา — 3.5 ลิตร", "เพียวเร่ส้ม — 600 มล.", "โซดา — 1.5 ลิตร", "น้ำผึ้ง — 500 มล.", "น้ำเชื่อม — 1 ลิตร", "ไซรัปหอมกลิ่นอาย — 500 มล.", "ไซรัปคาราเมล + ซอสคาราเมล — 2 ขวด", "ซอสช็อกโกแลต — 1 ขวด", "ตัวเลือกความหวาน: น้ำผึ้งป่า / หล่อฮังก้วย / หญ้าหวาน — 1 ชุด", "น้ำแข็ง (ต่อวัน) — 40 กก.", "น้ำดื่มสำหรับชง — ทุกวัน"]}, {"id": "cf_pack", "title": "แก้ว / แพ็กเกจ", "items": ["แก้วเย็น + ฝา — 660 ชุด", "แก้วร้อน + ฝา — 100 ชุด", "หลอด — 700", "ถุงหิ้วเดี่ยว / คู่ — 300", "ที่วางแก้วแบบถือ — 50", "ทิชชู่ — 4 แพ็ค", "ถุงขยะ 28×36 — 2 แพ็ค", "กระดาษปริ้นบิล 80×80 — 4 ม้วน"]}, {"id": "cf_front", "title": "หน้าร้าน / การเงิน", "items": ["ป้ายร้านรังสรรค์ — 1", "ป้ายเมนู 24 รายการ — 1", "ป้าย QR รับเงิน — 1", "ป้าย QR Linktree / ติดตามเพจ — 1", "ป้ายโปร 5% — 1", "เงินทอน — พร้อม", "ผ้าคลุมโต๊ะ — 1"]}, {"id": "cf_clean", "title": "ทำความสะอาด", "items": ["ผ้าเช็ดหัวชง + ผ้าเช็ดบาร์ — 6", "แปรง + ผงล้างเครื่อง — 1 ชุด", "น้ำยาล้างจาน + ฟองน้ำ — 1 ชุด", "ถังขยะ — 1", "ถุงมือ + เจลล้างมือ — 1 ชุด"]}].map(s => ({ ...s, items: s.items.map((label,i) => ({ id: s.id + '_' + i, label })) }));
+BASE_DATA.unshift(...CF_SECTIONS);
+let clView = "cf";  // cf = Coffee Fest, gen = รายการทั่วไป
+const inClView = sec => sec.custom || (sec.id.indexOf("cf_") === 0) === (clView === "cf");
 const CL_REMOVED_SEED = [
   "cat_material_18","cat_material_19","cat_material_23","cat_material_24",
   "cat_material_25","cat_material_26","cat_material_27","cat_material_28",
@@ -4681,7 +4696,7 @@ function wireSectionsDelegation(){
     if((t = e.target.closest("[data-check]"))){
       const id = t.dataset.check;
       checked[id] = !checked[id];
-      pendingChecks.add(id);
+      pendingChecks.add(id); _checkVer++;
       schedulePushChecks();
       const row = t.closest(".cl-row");
       if(row){
@@ -4716,7 +4731,7 @@ function wireSectionsDelegation(){
 }
 
 function updateProgress(){
-  const secs = buildSections();
+  const secs = buildSections().filter(inClView);
   let gi=0, gc=0, sectionsDone=0;
   secs.forEach(s=>{
     const c = s.items.filter(it=>checked[it.id]).length;
@@ -4724,7 +4739,7 @@ function updateProgress(){
     if(s.items.length>0 && c===s.items.length) sectionsDone++;
   });
   const lbl = document.getElementById("progress-label");
-  if(lbl) lbl.textContent = `เตรียมของแล้ว ${gc} / ${gi} (ทุกกลุ่ม)`;
+  if(lbl) lbl.textContent = `เตรียมของแล้ว ${gc} / ${gi} (${clView === "cf" ? "Coffee Fest" : "รายการทั่วไป"})`;
   const pct = gi ? Math.round((gc/gi)*100) : 0;
   const pr = document.getElementById("progress-pct-ring");
   if(pr) pr.textContent = pct + "%";
@@ -4737,7 +4752,12 @@ function updateProgress(){
 }
 
 function renderSections(){
-  const allSections = buildSections();
+  const allSections = buildSections().filter(inClView);
+  const vb = document.getElementById("cl-view");
+  if(vb){
+    vb.innerHTML = [["cf","☕ Coffee Fest"],["gen","📦 รายการทั่วไป"]].map(v => '<button class="cl-vbtn' + (clView === v[0] ? ' on' : '') + '" aria-pressed="' + (clView === v[0]) + '" data-clview="' + v[0] + '">' + v[1] + '</button>').join("");
+    vb.querySelectorAll("[data-clview]").forEach(b => b.onclick = () => { clView = b.dataset.clview; renderSections(); });
+  }
   renderClArchive();
   const sections = allSections;
   const container = document.getElementById("sections");
@@ -4808,7 +4828,7 @@ function renderSections(){
     container.appendChild(secEl);
   });
 
-  document.getElementById("progress-label").textContent = `เตรียมของแล้ว ${grandChecked} / ${grandItems} (ทุกกลุ่ม)`;
+  document.getElementById("progress-label").textContent = `เตรียมของแล้ว ${grandChecked} / ${grandItems} (${clView === "cf" ? "Coffee Fest" : "รายการทั่วไป"})`;
   const pct = grandItems ? Math.round((grandChecked/grandItems)*100) : 0;
   document.getElementById("progress-pct-ring").textContent = pct + "%";
   document.getElementById("progress-ring").style.background =
@@ -5043,6 +5063,7 @@ async function saveChecked(){
 // ===== ซิงค์เช็คลิสต์แบบเรียลไทม์ (ทุกคนเห็นตรงกัน) =====
 let pendingChecks = new Set();
 let _pushTimer = null;
+let _checkVer = 0;
 let _syncingChecks = false;
 let _lastCustomJson = null;
 function schedulePushChecks(){ clearTimeout(_pushTimer); _pushTimer = setTimeout(pushChecks, 600); }
@@ -5085,10 +5106,13 @@ async function pushChecks(){
 // ดึงของกลางล่าสุดมาอัปเดต (ถ้าไม่มีติ๊กค้างที่ยังไม่เซฟ)
 async function pullChecklistShared(){
   if(_syncingChecks || pendingChecks.size) return;
+  const verBefore = _checkVer, objBefore = checked;
   // 1) สถานะติ๊ก
   try{
     const r = await window.storage.get(CHECKED_KEY, true);
     const remote = (r && r.value) ? (JSON.parse(r.value) || {}) : {};
+    // มีการติ๊ก/เซฟระหว่างรอโหลด = ข้อมูลที่ได้มาเก่าแล้ว ห้ามทับ
+    if(verBefore !== _checkVer || objBefore !== checked || _syncingChecks) return;
     if(JSON.stringify(remote) !== JSON.stringify(checked)){
       checked = remote;
       applyCheckedToDOM();
@@ -6887,7 +6911,7 @@ document.getElementById("evidence-remove-btn").addEventListener("click", async (
 async function loadAll(){
   try{
     const res = await window.storage.get(CHECKED_KEY, true);
-    if(res && res.value) checked = JSON.parse(res.value);
+    if(res && res.value && _checkVer === 0) checked = JSON.parse(res.value) || {};  // ติ๊กก่อนโหลดเสร็จ: ไม่ทับ pushChecks จะรวมให้เอง
   }catch(e){ checked = checked || {}; }
   try{
     const res2 = await window.storage.get(CUSTOM_KEY, true);
